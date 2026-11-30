@@ -14,15 +14,6 @@
 
 @font-face {
   font-family: "Butler";
-  src: url("/font/Butler-Italic.woff2") format("woff2"),
-    url("/font/Butler_Regular.otf") format("opentype");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Butler";
   src: url("/font/Butler-Medium.woff2") format("woff2"),
     url("/font/Butler_Medium.otf") format("opentype");
   font-weight: 500;
@@ -182,19 +173,22 @@ h6::first-letter {
   font-family: var(--font-mont, "Plus Jakarta Sans"), sans-serif;
 }
 
-/* Enforce Butler explicitly for all serif utilities and bold italic accents */
-.font-serif {
+/* Enforce Butler explicitly for all serif utilities (upright 400 Regular, zero synthesis) */
+.font-serif,
+.font-butler {
   font-family: "Butler", Georgia, serif !important;
+  font-synthesis: none;
+  font-synthesis-weight: none;
 }
 
-.font-serif.italic,
 .type-serif-accent,
 .accent-serif,
 em.hl {
   font-family: "Butler", Georgia, serif !important;
-  font-weight: 700;
-  font-style: italic;
-  font-synthesis: style;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-synthesis: none;
+  font-synthesis-weight: none;
 }
 
 /* =========================================================================
@@ -268,10 +262,10 @@ em.hl {
 }
 
 .type-two-tone-accent {
-  font-family: var(--font-butler), Georgia, serif;
-  font-style: italic;
+  font-family: "Butler", Georgia, serif;
+  font-style: normal;
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.05;
   color: #EF8557;
 }
 
@@ -302,8 +296,17 @@ em.hl {
 
 .type-serif-accent {
   font-family: "Butler", Georgia, serif !important;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
+}
+
+.index-numeral {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 @layer components {

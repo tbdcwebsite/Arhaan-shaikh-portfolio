@@ -61,7 +61,7 @@ function SpotlightCard({
 export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
   return (
     <main className="relative min-h-screen w-full bg-[#F8F8F5] text-[#121214] pt-28 sm:pt-36 pb-28 px-5 sm:px-8 lg:px-14 xl:px-20 overflow-hidden select-none">
-      
+
       {/* Subtle Architectural Paper Texture & Grid */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.035] bg-[linear-gradient(to_right,#000000_1px,transparent_1px),linear-gradient(to_bottom,#000000_1px,transparent_1px)] bg-[size:3.5rem_3.5rem]"
@@ -75,7 +75,7 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
       />
 
       <div className="max-w-6xl mx-auto relative z-10 flex flex-col">
-        
+
         {/* Top Breadcrumb & Metadata Rail */}
         <div className="mb-8 sm:mb-12 flex items-center justify-between border-b border-black/[0.08] pb-4">
           <Link
@@ -104,7 +104,7 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
           {/* Scaled-down Balanced Typographic Title */}
           <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-normal tracking-tight leading-[1.08] text-[#121214] max-w-5xl">
             {service.headlineLead}{" "}
-            <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#6B9C00]">
+            <span className="font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em] text-[#6B9C00]">
               {service.italicPunch}
             </span>
           </h1>
@@ -156,7 +156,7 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
 
           {/* Asymmetric Visual Flow Diagram */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-3xl border border-black/[0.08] p-6 sm:p-10 shadow-[0_12px_40px_rgba(0,0,0,0.03)]">
-            
+
             {/* Left Side: Legacy Market Breakdown List */}
             <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
               <div>
@@ -192,7 +192,7 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
             {/* Right Side: Engineered Thesis Visual Platform */}
             <div className="lg:col-span-6 bg-[#161618] text-[#F8F8F5] rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-[0_14px_36px_rgba(0,0,0,0.18)]">
               <div className="absolute top-0 right-0 w-32 h-32 bg-[#CDF225]/15 blur-2xl pointer-events-none rounded-full" />
-              
+
               <div className="flex items-center justify-between mb-4">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#CDF225]/20 text-[#CDF225] font-sans text-[10px] uppercase tracking-wider font-bold">
                   <Layers className="w-3 h-3" />
@@ -310,7 +310,7 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
 
           {/* Timeline Stage with Bounded Vertical Spine */}
           <div className="relative pl-10 sm:pl-16 space-y-8 sm:space-y-10">
-            
+
             {/* Continuous Vertical Rail Spine (Starts at Node 1 center, Ends at Node 4 center) */}
             <div
               className="pointer-events-none absolute left-[15px] sm:left-[23px] top-7 bottom-7 w-[2px] bg-gradient-to-b from-[#84D400] via-black/20 to-black/10"
@@ -335,11 +335,10 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
                   <div className="absolute -left-10 sm:-left-16 top-7 -translate-y-1/2 flex items-center">
                     {/* The Node */}
                     <div
-                      className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 shadow-sm ${
-                        isFirst
-                          ? "bg-[#121214] border-2 border-[#84D400] shadow-[0_0_14px_rgba(132,212,0,0.4)]"
-                          : "bg-white border-2 border-black/20 group-hover:border-[#121214] group-hover:scale-105"
-                      }`}
+                      className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 shadow-sm ${isFirst
+                        ? "bg-[#121214] border-2 border-[#84D400] shadow-[0_0_14px_rgba(132,212,0,0.4)]"
+                        : "bg-white border-2 border-black/20 group-hover:border-[#121214] group-hover:scale-105"
+                        }`}
                     >
                       {isFirst ? (
                         /* Active Glowing Diamond Core */
@@ -354,11 +353,10 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
 
                     {/* Horizontal Connector Arm (Physically docks the rail to the card) */}
                     <div
-                      className={`h-[1.5px] transition-colors duration-300 ${
-                        isFirst
-                          ? "w-6 sm:w-10 bg-gradient-to-r from-[#84D400] to-black/20"
-                          : "w-6 sm:w-10 bg-black/10 group-hover:bg-black/30"
-                      }`}
+                      className={`h-[1.5px] transition-colors duration-300 ${isFirst
+                        ? "w-6 sm:w-10 bg-gradient-to-r from-[#84D400] to-black/20"
+                        : "w-6 sm:w-10 bg-black/10 group-hover:bg-black/30"
+                        }`}
                     />
                   </div>
 
@@ -366,20 +364,18 @@ export function ServiceDetailClient({ service }: ServiceDetailClientProps) {
                       THE DOCKED PHASE CARD
                       ============================================================== */}
                   <SpotlightCard
-                    className={`bg-white rounded-2xl border p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.02)] transition-all duration-300 ${
-                      isFirst
-                        ? "border-black/[0.12] shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
-                        : "border-black/[0.08] group-hover:border-black/20"
-                    }`}
+                    className={`bg-white rounded-2xl border p-6 sm:p-7 shadow-[0_4px_24px_rgba(0,0,0,0.02)] transition-all duration-300 ${isFirst
+                      ? "border-black/[0.12] shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
+                      : "border-black/[0.08] group-hover:border-black/20"
+                      }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                       <div className="flex items-center gap-3">
                         <span
-                          className={`font-sans text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider ${
-                            isFirst
-                              ? "bg-[#CDF225] text-[#121214]"
-                              : "bg-black/[0.04] text-[#121214]/70"
-                          }`}
+                          className={`font-sans text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider ${isFirst
+                            ? "bg-[#CDF225] text-[#121214]"
+                            : "bg-black/[0.04] text-[#121214]/70"
+                            }`}
                         >
                           PHASE {phase.phase}
                         </span>

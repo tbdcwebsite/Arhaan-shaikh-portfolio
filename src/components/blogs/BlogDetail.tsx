@@ -242,11 +242,10 @@ function RenderContentBlock({ block, idx }: { block: ContentBlock; idx: number }
                     {row.map((cell, cIdx) => (
                       <td
                         key={`td-${idx}-${rIdx}-${cIdx}`}
-                        className={`px-5 py-4 align-top ${
-                          cIdx === 0
-                            ? "font-semibold text-[#121214] whitespace-nowrap"
-                            : "text-[#121214]/85"
-                        }`}
+                        className={`px-5 py-4 align-top ${cIdx === 0
+                          ? "font-semibold text-[#121214] whitespace-nowrap"
+                          : "text-[#121214]/85"
+                          }`}
                       >
                         {renderFormattedText(cell)}
                       </td>
@@ -318,7 +317,7 @@ function renderTitleWithEmphasis(title: string, slug: string, explicitEmphasis?:
     return (
       <>
         {before}
-        <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#EF8557]">
+        <span className="font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em] text-[#EF8557]">
           {targetWord}
         </span>
         {after}
@@ -334,7 +333,7 @@ function renderTitleWithEmphasis(title: string, slug: string, explicitEmphasis?:
     return (
       <>
         {remaining}{" "}
-        <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#EF8557]">
+        <span className="font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em] text-[#EF8557]">
           {lastWord}
         </span>
       </>
@@ -427,11 +426,10 @@ export default function BlogDetail({ blog, category }: BlogDetailProps) {
                     className="w-full flex items-center justify-between min-h-[44px] py-3 text-left group transition-colors select-none"
                   >
                     <span
-                      className={`text-[13.5px] font-sans font-bold tracking-tight transition-colors pr-2 leading-snug ${
-                        isOpen || isCurrentCategory
-                          ? "text-[#EF8557]"
-                          : "text-[#121214] group-hover:text-[#EF8557]"
-                      }`}
+                      className={`text-[13.5px] font-sans font-bold tracking-tight transition-colors pr-2 leading-snug ${isOpen || isCurrentCategory
+                        ? "text-[#EF8557]"
+                        : "text-[#121214] group-hover:text-[#EF8557]"
+                        }`}
                     >
                       {cat.label}
                     </span>
@@ -442,11 +440,10 @@ export default function BlogDetail({ blog, category }: BlogDetailProps) {
                         </span>
                       )}
                       <span
-                        className={`transition-colors ${
-                          isOpen || isCurrentCategory
-                            ? "text-[#EF8557]"
-                            : "text-[#6F6A5D] group-hover:text-[#EF8557]"
-                        }`}
+                        className={`transition-colors ${isOpen || isCurrentCategory
+                          ? "text-[#EF8557]"
+                          : "text-[#6F6A5D] group-hover:text-[#EF8557]"
+                          }`}
                       >
                         <PlusIcon open={isOpen} />
                       </span>
@@ -465,11 +462,10 @@ export default function BlogDetail({ blog, category }: BlogDetailProps) {
                               <li key={p.slug}>
                                 <Link
                                   href={`/blogs/${cat.slug}/${p.slug}`}
-                                  className={`block text-[13px] leading-snug py-2 min-h-[38px] pl-3.5 border-l-2 transition-all ${
-                                    isActive
-                                      ? "border-[#EF8557] font-bold text-[#121214] bg-[#EF8557]/[0.04]"
-                                      : "border-[#121214]/10 text-[#6F6A5D] hover:text-[#121214] hover:border-[#6F6A5D]"
-                                  }`}
+                                  className={`block text-[13px] leading-snug py-2 min-h-[38px] pl-3.5 border-l-2 transition-all ${isActive
+                                    ? "border-[#EF8557] font-bold text-[#121214] bg-[#EF8557]/[0.04]"
+                                    : "border-[#121214]/10 text-[#6F6A5D] hover:text-[#121214] hover:border-[#6F6A5D]"
+                                    }`}
                                 >
                                   {p.title}
                                 </Link>

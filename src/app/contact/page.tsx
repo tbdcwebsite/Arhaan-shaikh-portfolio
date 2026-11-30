@@ -122,7 +122,7 @@ export default function ContactPage() {
           <h1 className="title">
             Have an ambitious
             <br />
-            project <em className="accent-serif font-serif italic font-semibold tracking-[-0.02em]">in mind?</em>
+            project <em className="accent-serif font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em]">in mind?</em>
           </h1>
           <p className="lede">
             Brand, performance, content and distribution working as one connected system.

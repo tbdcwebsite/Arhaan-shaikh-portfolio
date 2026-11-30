@@ -6,7 +6,7 @@ import Image from "next/image";
 // Sirf yahan Desktop aur Mobile image ka URL/path daalna hai
 // =========================================================================
 const HERO_BANNERS = {
-  desktopSrc: "/images/smart growth desktop.png", // 👈 Desktop Banner URL/Path
+  desktopSrc: "/images/smartgrowth.png", // 👈 Desktop Banner URL/Path
   mobileSrc: "/images/smart growth mobile.png",   // 👈 Mobile Banner URL/Path
   alt: "Smart moves, real growth — Arhaan Shaikh, Growth Strategist",
 };
@@ -20,7 +20,7 @@ export default function Hero() {
       {/* Semantic H1 for SEO & Accessibility without altering visual layout */}
       <h1 className="sr-only">
         <span className="font-sans font-normal">Smart moves, </span>
-        <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#226192]">real growth.</span>
+        <span className="font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em] text-[#235789]">real growth.</span>
         <span> — Arhaan Shaikh | Growth Strategist &amp; Marketing Architect</span>
       </h1>
 

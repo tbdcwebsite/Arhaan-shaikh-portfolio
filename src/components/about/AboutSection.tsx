@@ -108,15 +108,15 @@ export default function AboutSection() {
       <div className="max-w-[1320px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-y-8 lg:gap-x-14 items-center relative z-10">
 
         {/* 1. TITLE (Mobile: 1st | Desktop: Left Col Row 1) */}
-        <div className="order-1 lg:col-span-7 flex flex-col items-start">
-          <h2 className="text-[32px] sm:text-[44px] lg:text-[56px] xl:text-[60px] leading-[1.08] tracking-[-0.02em] font-normal text-[#121214]">
+        <div className="order-1 lg:col-span-7 flex flex-col items-start w-full">
+          <h2 className="w-full text-[36px] sm:text-[44px] lg:text-[52px] xl:text-[56px] leading-[1.08] tracking-[-0.02em] font-normal text-[#121214]">
             <span className="block overflow-hidden py-1 -my-1">
               <span className="headline-mask-inner block font-sans font-normal leading-[1.08] tracking-[-0.02em]">
                 Strategy Rooms
               </span>
             </span>
             <span className="block overflow-hidden py-1 -my-1">
-              <span className="headline-mask-inner block font-serif italic font-semibold tracking-[-0.02em] text-[#EF8557] leading-[1.08]">
+              <span className="headline-mask-inner block font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em] text-[#EF8557] lg:whitespace-nowrap">
                 &amp; Delivery Calendars.
               </span>
             </span>
@@ -145,39 +145,39 @@ export default function AboutSection() {
               <div className="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 w-22 h-22 sm:w-24 sm:h-24 lg:w-28 lg:h-28 z-20 select-none cursor-pointer">
                 <div className="reveal-stamp relative w-full h-full rounded-full bg-[#226192] shadow-none flex items-center justify-center transition-transform duration-300 group-hover:scale-105 origin-center">
 
-                {/* Outer Rotating Text Ring */}
-                <div className="absolute inset-0 animate-[spin_14s_linear_infinite] origin-center">
-                  <svg className="w-full h-full origin-center" viewBox="0 0 120 120">
-                    <path
-                      id={stampPathId}
-                      d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"
-                      fill="none"
-                    />
-                    <text
-                      className="font-sans uppercase fill-white"
-                      style={{
-                        fontSize: "8.8px",
-                        letterSpacing: "0.08em",
-                        fontWeight: 700,
-                      }}
-                    >
-                      <textPath
-                        href={`#${stampPathId}`}
-                        startOffset="0%"
-                        textLength="262"
-                        lengthAdjust="spacing"
+                  {/* Outer Rotating Text Ring */}
+                  <div className="absolute inset-0 animate-[spin_14s_linear_infinite] origin-center">
+                    <svg className="w-full h-full origin-center" viewBox="0 0 120 120">
+                      <path
+                        id={stampPathId}
+                        d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"
+                        fill="none"
+                      />
+                      <text
+                        className="font-sans uppercase fill-white"
+                        style={{
+                          fontSize: "8.8px",
+                          letterSpacing: "0.08em",
+                          fontWeight: 700,
+                        }}
                       >
-                        A DECADE IN THE ROOM · A DECADE IN THE ROOM ·{" "}
-                      </textPath>
-                    </text>
-                  </svg>
-                </div>
+                        <textPath
+                          href={`#${stampPathId}`}
+                          startOffset="0%"
+                          textLength="262"
+                          lengthAdjust="spacing"
+                        >
+                          A DECADE IN THE ROOM · A DECADE IN THE ROOM ·{" "}
+                        </textPath>
+                      </text>
+                    </svg>
+                  </div>
 
-                {/* Concentric Rotating Center Asterisk */}
-                <div className="relative z-10 text-[#EF8557] text-2xl sm:text-3xl lg:text-4xl font-bold origin-center flex items-center justify-center leading-none select-none animate-[spin_20s_linear_infinite_reverse]">
-                  ✳
+                  {/* Concentric Rotating Center Asterisk */}
+                  <div className="relative z-10 text-[#EF8557] text-2xl sm:text-3xl lg:text-4xl font-bold origin-center flex items-center justify-center leading-none select-none animate-[spin_20s_linear_infinite_reverse]">
+                    ✳
+                  </div>
                 </div>
-              </div>
               </div>
             </div>
           </div>

@@ -99,7 +99,7 @@ export default function ServicePage({ service }: { service: Service }) {
 
               <h1 className="mt-5 text-[34px] sm:text-[44px] lg:text-[48px] xl:text-[56px] font-normal text-[#1A1A1A] leading-[1.08] tracking-[-0.02em] max-w-2xl">
                 {s.hero.lead}{" "}
-                <em className="font-serif italic font-semibold tracking-[-0.02em] text-[#EF8557]">
+                <em className="font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em] text-[#EF8557]">
                   {s.hero.em}
                 </em>
               </h1>

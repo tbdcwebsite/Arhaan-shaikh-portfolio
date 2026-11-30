@@ -26,7 +26,7 @@ export default function BlogsHubPage() {
       <header className="pt-4 pb-12 sm:pb-16 border-b border-[rgba(18,18,20,0.12)] mb-12 sm:mb-16">
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#121214] leading-[1.05] max-w-4xl">
           Notes On{" "}
-          <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#EF8557]">
+          <span className="font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em] text-[#EF8557]">
             Growth.
           </span>
         </h1>
@@ -66,7 +66,7 @@ export default function BlogsHubPage() {
 
                   <h2 className="text-2xl font-normal text-[#121214] tracking-tight group-hover:text-[#EF8557] transition-colors leading-snug">
                     {cat.title}{" "}
-                    <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#EF8557]">
+                    <span className="font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em] text-[#EF8557]">
                       {cat.titleAccent}.
                     </span>
                   </h2>
@@ -99,7 +99,7 @@ export default function BlogsHubPage() {
               <span>CHRONOLOGICAL RELEASES</span>
             </div>
             <h2 className="text-[32px] sm:text-[40px] lg:text-[44px] font-normal leading-[1.1] tracking-[-0.02em] text-[#121214]">
-              All Latest <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#EF8557]">Notes.</span>
+              All Latest <span className="font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em] text-[#EF8557]">Notes.</span>
             </h2>
           </div>
 

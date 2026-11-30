@@ -55,9 +55,10 @@
 
 .svc em.hl {
   font-family: "Butler", Georgia, serif !important;
-  font-style: italic;
+  font-style: normal !important;
   color: var(--orange);
-  font-weight: 400;
+  font-weight: 400 !important;
+  font-synthesis: none;
 }
 
 .svc .container {
@@ -218,12 +219,15 @@
 }
 
 .svc .pains .row .n {
-  font-family: "Butler", Georgia, serif !important;
-  font-style: italic;
+  font-family: var(--font-sans) !important;
+  font-style: normal;
   font-weight: 400;
-  font-size: clamp(20px, 2.4vw, 26px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-size: clamp(24px, 2.5vw, 32px);
   color: var(--orange);
-  min-width: 40px;
+  min-width: 44px;
 }
 
 .svc .pains .row p {
@@ -396,10 +400,13 @@
 }
 
 .svc .deliver .d .idx {
-  font-family: "Butler", Georgia, serif !important;
-  font-style: italic;
+  font-family: var(--font-sans) !important;
+  font-style: normal;
   font-weight: 400;
-  font-size: clamp(24px, 2.8vw, 32px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-size: clamp(26px, 2.8vw, 32px);
   color: var(--orange);
 }
 
@@ -445,12 +452,14 @@
 }
 
 .svc .steps .s .n {
-  font-family: var(--display);
+  font-family: var(--font-sans) !important;
   font-style: normal;
   font-weight: 400;
-  font-size: 46px;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(26px, 2.8vw, 32px);
   color: var(--orange);
   line-height: 1;
+  letter-spacing: -0.02em;
   display: block;
   margin-bottom: 16px;
 }
@@ -592,11 +601,13 @@
 }
 
 .svc .pcard .pnum {
-  font-family: var(--display);
+  font-family: var(--font-sans) !important;
   font-style: normal;
   font-weight: 400;
-  font-size: 40px;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(28px, 3vw, 36px);
   line-height: 1;
+  letter-spacing: -0.02em;
   margin-bottom: auto;
 }
 

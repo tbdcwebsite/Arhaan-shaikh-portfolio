@@ -15,7 +15,7 @@ export default function BlogCategoryHero({ category }: BlogCategoryHeroProps) {
         <span className="font-sans font-normal text-[#121214]">
           {category.title}{" "}
         </span>
-        <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#EF8557]">
+        <span className="font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em] text-[#EF8557]">
           {category.titleAccent}.
         </span>
       </h1>

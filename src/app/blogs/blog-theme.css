@@ -46,9 +46,10 @@
 
 .displayAccent {
   font-family: var(--blog-font-serif) !important;
-  font-style: italic !important;
+  font-style: normal !important;
   font-weight: 400 !important;
   color: var(--blog-accent);
+  font-synthesis: none;
 }
 
 .articleIntro {

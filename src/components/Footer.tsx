@@ -114,7 +114,7 @@ export default function Footer() {
               <span className="font-sans font-normal leading-[1.08] tracking-[-0.02em]">
                 project in{" "}
               </span>
-              <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#EF8557] leading-[1.08]">
+              <span className="font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em] text-[#EF8557]">
                 mind?
               </span>
             </h2>

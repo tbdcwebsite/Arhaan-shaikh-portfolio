@@ -40,7 +40,7 @@ export default function RelatedBlogs({
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal text-[#121214] tracking-tight">
-            Explore <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#EF8557]">More Ideas.</span>
+            Explore <span className="font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em] text-[#EF8557]">More Ideas.</span>
           </h2>
         </div>
 

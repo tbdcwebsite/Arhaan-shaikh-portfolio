@@ -126,7 +126,7 @@ function MobileCardItem({
         >
           <div className="w-full flex items-start justify-start">
             <span
-              className={`font-sans not-italic font-normal text-4xl sm:text-5xl leading-none select-none ${isCream ? "text-[#226192]" : "text-white"
+              className={`index-numeral text-[28px] sm:text-[32px] select-none ${isCream ? "text-[#226192]" : "text-white"
                 }`}
             >
               {card.number}
@@ -249,7 +249,7 @@ export default function QuestionsSection() {
               <span className="block font-sans font-normal leading-[1.08] tracking-[-0.02em]">
                 Where I Usually
               </span>
-              <span className="block font-serif italic font-semibold tracking-[-0.02em] text-[#EF8557] leading-[1.08] mt-0.5">
+              <span className="block font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em] text-[#EF8557] mt-0.5">
                 Enter The Picture.
               </span>
             </h2>
@@ -292,7 +292,7 @@ export default function QuestionsSection() {
                   >
                     <div className="w-full flex items-start justify-start pt-0.5">
                       <span
-                        className={`font-sans not-italic font-normal text-3xl sm:text-4xl lg:text-[40px] leading-none select-none ${isCream ? "text-[#226192]" : "text-white"
+                        className={`index-numeral text-[28px] sm:text-[32px] lg:text-[36px] select-none ${isCream ? "text-[#226192]" : "text-white"
                           }`}
                       >
                         {card.number}

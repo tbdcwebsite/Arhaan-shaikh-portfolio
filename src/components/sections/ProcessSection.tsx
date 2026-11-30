@@ -117,10 +117,11 @@ export default function ProcessSection() {
     clamp: true,
   });
 
-  // Continuous mobile vertical rail fill (0.04 -> 0.95)
-  const mobileLineScale = useTransform(smoothMobileProgress, [0.04, 0.95], [0, 1], {
-    clamp: true,
-  });
+  // Per-segment mobile vertical rail fills (each spans exactly between circle i and circle i+1)
+  const mSeg1Scale = useTransform(smoothMobileProgress, [0.04, 0.30], [0, 1], { clamp: true });
+  const mSeg2Scale = useTransform(smoothMobileProgress, [0.35, 0.60], [0, 1], { clamp: true });
+  const mSeg3Scale = useTransform(smoothMobileProgress, [0.65, 0.88], [0, 1], { clamp: true });
+  const mobileSegScales = [mSeg1Scale, mSeg2Scale, mSeg3Scale];
 
   const nodeBgs = [node1Bg, node2Bg, node3Bg, node4Bg];
   const nodeFilters = [node1Filter, node2Filter, node3Filter, node4Filter];
@@ -229,69 +230,79 @@ export default function ProcessSection() {
           </div>
 
           {/* ==============================================================
-              MOBILE VIEW: VERTICAL TIMELINE
+              MOBILE VIEW: VERTICAL TIMELINE (EXACT MIDPOINT CONNECTOR DOTS)
               ============================================================== */}
           <div
             ref={mobileTimelineRef}
-            className="flex md:hidden w-full flex-col space-y-9 sm:space-y-10 md:space-y-0 relative mt-10"
+            className="flex md:hidden w-full flex-col relative mt-10"
           >
-            {/* Continuous Vertical Rail aligned through center of 56px/64px circular nodes */}
-            <div className="absolute top-[42px] bottom-[42px] left-7 sm:left-8 w-[2px] bg-[#121214]/15 -translate-x-1/2 z-0">
-              {/* Terracotta Accent Dots at Segment Midpoints */}
-              <span className="absolute top-[16.7%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#EF8557] ring-4 ring-[#EAE6DE] z-10 shadow-sm" />
-              <span className="absolute top-[50%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#EF8557] ring-4 ring-[#EAE6DE] z-10 shadow-sm" />
-              <span className="absolute top-[83.3%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#EF8557] ring-4 ring-[#EAE6DE] z-10 shadow-sm" />
-
-              {/* Progress-driven Active Fill */}
-              <motion.div
-                style={{
-                  scaleY: mobileLineScale,
-                  transformOrigin: "top",
-                }}
-                className="w-full h-full bg-[#226192] will-change-transform"
-              />
-            </div>
-
-            {/* 4 Steps */}
-            {ROADMAP_STEPS.map((step, idx) => (
-              <div
-                key={step.id}
-                className="relative z-10 flex items-center gap-4 sm:gap-5"
-              >
-                {/* Circular Node Icon (w-14/w-16 centered on left-7/left-8) */}
-                <motion.div
-                  style={{
-                    backgroundColor: mobileNodeBgs[idx],
-                  }}
-                  className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full shrink-0 flex items-center justify-center border border-[#121214]/15 shadow-[0_6px_16px_rgba(18,18,20,0.06)] ring-4 ring-[#EAE6DE]"
+            {ROADMAP_STEPS.map((step, idx) => {
+              const hasConnector = idx < ROADMAP_STEPS.length - 1;
+              return (
+                <div
+                  key={step.id}
+                  className="grid grid-cols-[56px_1fr] sm:grid-cols-[64px_1fr] gap-x-4 sm:gap-x-5 items-stretch"
                 >
-                  <motion.div style={{ filter: mobileNodeFilters[idx] }} className="flex items-center justify-center">
-                    <Image
-                      src={step.iconSrc}
-                      alt={step.title}
-                      width={32}
-                      height={32}
-                      className="w-6 h-6 sm:w-7 sm:h-7 object-contain"
-                    />
-                  </motion.div>
-                </motion.div>
+                  {/* Left Icon Rail + Inter-Step Connector Segment */}
+                  <div className="flex flex-col items-center">
+                    <motion.div
+                      style={{
+                        backgroundColor: mobileNodeBgs[idx],
+                      }}
+                      className="relative z-10 w-14 h-14 sm:w-16 sm:h-16 rounded-full shrink-0 flex items-center justify-center border border-[#121214]/15 shadow-[0_6px_16px_rgba(18,18,20,0.06)] ring-4 ring-[#EAE6DE]"
+                    >
+                      <motion.div style={{ filter: mobileNodeFilters[idx] }} className="flex items-center justify-center">
+                        <Image
+                          src={step.iconSrc}
+                          alt={step.title}
+                          width={32}
+                          height={32}
+                          className="w-6 h-6 sm:w-7 sm:h-7 object-contain"
+                        />
+                      </motion.div>
+                    </motion.div>
 
-                {/* Step Metadata */}
-                <div className="flex flex-col items-start py-1.5 pr-1">
-                  <div className="flex items-baseline gap-2.5 mb-0.5">
-                    <span className="index-numeral text-[26px] sm:text-[28px] text-[#EF8557]">
-                      {step.number}
-                    </span>
-                    <h3 className="font-sans font-normal text-[22px] sm:text-[24px] leading-[1.2] tracking-[-0.015em] text-[#121214]">
-                      {step.title}
-                    </h3>
+                    {hasConnector && (
+                      <div className="flex-1 relative w-full min-h-[36px] flex items-center justify-center">
+                        {/* Base Track */}
+                        <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] bg-[#121214]/15" />
+
+                        {/* Animated Blue Progress Stroke */}
+                        <motion.div
+                          style={{
+                            scaleY: mobileSegScales[idx],
+                            transformOrigin: "top",
+                          }}
+                          className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] bg-[#235789] will-change-transform"
+                        />
+
+                        {/* Centered Orange Connector Dot at Exact 50% Midpoint */}
+                        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#EF8557] ring-4 ring-[#EAE6DE] z-10 shadow-sm" />
+                      </div>
+                    )}
                   </div>
-                  <p className="font-sans font-normal text-[15px] sm:text-[16px] leading-[1.6] text-[#121214]/75 max-w-[270px] sm:max-w-xs">
-                    {step.description}
-                  </p>
+
+                  {/* Right Step Metadata */}
+                  <div
+                    className={`flex flex-col items-start pt-0.5 pr-1 ${
+                      hasConnector ? "pb-9 sm:pb-10" : ""
+                    }`}
+                  >
+                    <div className="flex items-baseline gap-2.5 mb-0.5">
+                      <span className="index-numeral text-[26px] sm:text-[28px] text-[#EF8557]">
+                        {step.number}
+                      </span>
+                      <h3 className="font-sans font-normal text-[22px] sm:text-[24px] leading-[1.2] tracking-[-0.015em] text-[#121214]">
+                        {step.title}
+                      </h3>
+                    </div>
+                    <p className="font-sans font-normal text-[15px] sm:text-[16px] leading-[1.6] text-[#121214]/75 max-w-[270px] sm:max-w-xs">
+                      {step.description}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
         </div>

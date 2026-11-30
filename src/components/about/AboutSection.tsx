@@ -127,7 +127,7 @@ export default function AboutSection() {
         <div className="order-2 lg:col-span-5 lg:row-span-2 flex items-center justify-center lg:justify-end py-4 sm:py-6 lg:py-0 mb-10 sm:mb-12 lg:mb-0 w-full">
           <div
             ref={cardRef}
-            className="group relative overflow-visible w-[clamp(235px,68vw,330px)] lg:w-[clamp(360px,31vw,430px)] mx-auto lg:mx-0 bg-transparent p-0 border-0 shadow-none origin-center will-change-transform flex items-center justify-center"
+            className="group relative overflow-visible w-[82vw] max-w-[335px] sm:max-w-[365px] lg:w-[clamp(370px,31vw,430px)] lg:max-w-none mx-auto lg:mx-0 bg-transparent p-0 border-0 shadow-none origin-center will-change-transform flex items-center justify-center"
           >
             {/* Direct Image Frame */}
             <div ref={portraitImgRef} className="relative w-full overflow-visible will-change-transform">
@@ -138,11 +138,11 @@ export default function AboutSection() {
                 height={750}
                 priority
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 550px"
-                className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_20px_45px_rgba(18,18,20,0.12)]"
+                className="w-full h-auto block object-contain select-none pointer-events-none drop-shadow-[0_20px_45px_rgba(18,18,20,0.12)]"
               />
 
-              {/* Rotating Stamp Badge: Anchored symmetrically over bottom-left corner with fluid viewport scaling */}
-              <div className="absolute -bottom-[14px] -left-[14px] sm:-bottom-[18px] sm:-left-[18px] lg:-bottom-[24px] lg:-left-[24px] w-[clamp(66px,18vw,86px)] h-[clamp(66px,18vw,86px)] lg:w-[clamp(92px,7.5vw,112px)] lg:h-[clamp(92px,7.5vw,112px)] z-20 select-none cursor-pointer">
+              {/* Rotating Stamp Badge: Locked cleanly onto bottom-left corner vertex */}
+              <div className="absolute bottom-0 left-0 -translate-x-[24%] translate-y-[28%] lg:-translate-x-[30%] lg:translate-y-[30%] w-[74px] h-[74px] sm:w-[84px] sm:h-[84px] lg:w-[104px] lg:h-[104px] z-20 select-none cursor-pointer">
                 <div className="reveal-stamp relative w-full h-full rounded-full bg-[#226192] shadow-none flex items-center justify-center transition-transform duration-300 group-hover:scale-105 origin-center">
 
                   {/* Outer Rotating Text Ring */}

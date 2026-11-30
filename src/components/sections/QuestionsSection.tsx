@@ -239,7 +239,7 @@ export default function QuestionsSection() {
       {/* Sticky Viewport on Desktop (lg+), Natural Sticky Stack Flow on Mobile */}
       <section
         style={{ backgroundColor: "#EAE6DE" }}
-        className="relative lg:sticky lg:top-0 w-full text-[#121214] overflow-x-clip lg:overflow-hidden select-none py-16 sm:py-[72px] md:py-24 lg:pt-[120px] lg:pb-0 px-5 sm:px-8 lg:px-16"
+        className="relative lg:sticky lg:top-0 w-full text-[#121214] overflow-x-clip lg:overflow-hidden select-none pt-16 sm:pt-[72px] md:pt-24 lg:pt-[120px] pb-0 px-5 sm:px-8 lg:px-16"
       >
         <div className="w-full max-w-[1320px] mx-auto relative z-10">
 

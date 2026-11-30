@@ -45,7 +45,7 @@ export default function SuccessStories() {
     <section
       id="case-studies"
       style={{ backgroundColor: "#EAE6DE" }}
-      className="relative w-full text-[#121214] py-16 sm:py-[72px] md:py-24 lg:py-[120px] px-5 sm:px-8 lg:px-16 select-none overflow-hidden"
+      className="relative w-full text-[#121214] pt-16 sm:pt-[72px] md:pt-24 lg:pt-[120px] pb-0 px-5 sm:px-8 lg:px-16 select-none overflow-hidden"
     >
       {/* Anchor alias for backwards-compatibility */}
       <span id="success-stories" className="sr-only" />

@@ -102,7 +102,7 @@ export default function AboutSection() {
       ref={containerRef}
       id="about"
       style={{ backgroundColor: "#EAE6DE" }}
-      className="relative w-full text-[#121214] pt-[44px] sm:pt-[56px] md:pt-[96px] lg:pt-[120px] pb-0 px-5 sm:px-8 lg:px-16 overflow-x-clip select-none"
+      className="relative w-full text-[#121214] py-16 sm:py-[72px] md:py-24 lg:py-[120px] px-5 sm:px-8 lg:px-16 overflow-x-clip select-none"
     >
       {/* Grid Container */}
       <div className="max-w-[1320px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-y-8 lg:gap-x-14 items-center relative z-10">

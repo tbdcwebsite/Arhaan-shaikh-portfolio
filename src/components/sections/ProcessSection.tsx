@@ -138,7 +138,7 @@ export default function ProcessSection() {
       {/* Sticky Viewport on Desktop, Natural Flow on Mobile */}
       <section
         style={{ backgroundColor: "#EAE6DE" }}
-        className="relative md:sticky md:top-0 w-full text-[#121214] overflow-hidden select-none py-[72px] sm:py-[84px] md:pt-[96px] lg:pt-[120px] md:pb-0 px-5 sm:px-8 lg:px-16"
+        className="relative md:sticky md:top-0 w-full text-[#121214] overflow-hidden select-none py-16 sm:py-[72px] md:py-24 lg:pt-[120px] lg:pb-0 px-5 sm:px-8 lg:px-16"
       >
         <div className="w-full max-w-[1320px] mx-auto relative z-10">
 

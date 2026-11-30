@@ -102,7 +102,7 @@ export default function AboutSection() {
       ref={containerRef}
       id="about"
       style={{ backgroundColor: "#EAE6DE" }}
-      className="relative w-full text-[#121214] pt-[64px] sm:pt-[72px] md:pt-[96px] lg:pt-[120px] pb-0 px-5 sm:px-8 lg:px-16 overflow-x-clip select-none"
+      className="relative w-full text-[#121214] pt-[44px] sm:pt-[56px] md:pt-[96px] lg:pt-[120px] pb-0 px-5 sm:px-8 lg:px-16 overflow-x-clip select-none"
     >
       {/* Grid Container */}
       <div className="max-w-[1320px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-y-8 lg:gap-x-14 items-center relative z-10">
@@ -127,7 +127,7 @@ export default function AboutSection() {
         <div className="order-2 lg:col-span-5 lg:row-span-2 flex items-center justify-center lg:justify-end py-4 sm:py-6 lg:py-0 mb-10 sm:mb-12 lg:mb-0 w-full">
           <div
             ref={cardRef}
-            className="group relative overflow-visible w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[420px] bg-transparent p-0 border-0 shadow-none origin-center will-change-transform flex items-center justify-center"
+            className="group relative overflow-visible w-[78%] max-w-[268px] sm:max-w-[300px] lg:w-full lg:max-w-[420px] mx-auto lg:mx-0 bg-transparent p-0 border-0 shadow-none origin-center will-change-transform flex items-center justify-center"
           >
             {/* Direct Image Frame */}
             <div ref={portraitImgRef} className="relative w-full overflow-visible will-change-transform">
@@ -141,8 +141,8 @@ export default function AboutSection() {
                 className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_20px_45px_rgba(18,18,20,0.12)]"
               />
 
-              {/* Rotating Stamp Badge: Center-to-Corner Aligned on Bottom-Left Vertex */}
-              <div className="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 w-22 h-22 sm:w-24 sm:h-24 lg:w-28 lg:h-28 z-20 select-none cursor-pointer">
+              {/* Rotating Stamp Badge: Tucked cleanly inside mobile viewport with zero left-edge clipping */}
+              <div className="absolute -left-3 -bottom-5 sm:-left-4 sm:-bottom-6 lg:-left-7 lg:-bottom-7 w-[72px] h-[72px] sm:w-[82px] sm:h-[82px] lg:w-[104px] lg:h-[104px] z-20 select-none cursor-pointer">
                 <div className="reveal-stamp relative w-full h-full rounded-full bg-[#226192] shadow-none flex items-center justify-center transition-transform duration-300 group-hover:scale-105 origin-center">
 
                   {/* Outer Rotating Text Ring */}

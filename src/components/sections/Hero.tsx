@@ -39,7 +39,7 @@ export default function Hero() {
       </div>
 
       {/* 2. MOBILE BANNER (Visible on Mobile Only: block md:hidden) */}
-      <div className="block md:hidden w-full pb-4 sm:pb-6">
+      <div className="block md:hidden w-full pb-4 sm:pb-6 lg:pb-0">
         <Image
           src={HERO_BANNERS.mobileSrc}
           alt={HERO_BANNERS.alt}

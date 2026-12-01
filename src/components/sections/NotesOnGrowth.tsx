@@ -20,7 +20,7 @@ const NOTES_DATA: GrowthNote[] = [
     id: "note-1",
     number: "01",
     title: "Disrupt The Market",
-    imageSrc: "/blogs/blog-01-disrupt.png",
+    imageSrc: "/blogs/disrupt market.png",
     alt: "Disrupt The Market",
     href: "/blogs/disrupt-the-market",
   },
@@ -28,7 +28,7 @@ const NOTES_DATA: GrowthNote[] = [
     id: "note-2",
     number: "02",
     title: "Clarity Before Channels",
-    imageSrc: "/blogs/blog-02-clarity.png",
+    imageSrc: "/blogs/clarity channels.png",
     alt: "Clarity Before Channels",
     href: "/blogs/clarity-before-channels",
   },
@@ -36,7 +36,7 @@ const NOTES_DATA: GrowthNote[] = [
     id: "note-3",
     number: "03",
     title: "Bad Positioning Is Expensive",
-    imageSrc: "/blogs/blog-03-positioning.png",
+    imageSrc: "/blogs/Bad Positioning.png",
     alt: "Bad Positioning Is Expensive",
     href: "/blogs/bad-positioning-is-expensive",
   },
@@ -44,7 +44,7 @@ const NOTES_DATA: GrowthNote[] = [
     id: "note-4",
     number: "04",
     title: "Virality Is A Piece Of Art",
-    imageSrc: "/blogs/blog-04-virality.png",
+    imageSrc: "/blogs/Virality.png",
     alt: "Virality Is A Piece Of Art",
     href: "/blogs/virality-is-a-piece-of-art",
   },
@@ -52,7 +52,7 @@ const NOTES_DATA: GrowthNote[] = [
     id: "note-5",
     number: "05",
     title: "Conversion Is A Context Problem",
-    imageSrc: "/blogs/blog-05-conversion.png",
+    imageSrc: "/blogs/Conversion.png",
     alt: "Conversion Is A Context Problem",
     href: "/blogs/conversion-is-a-context-problem",
   },
@@ -154,8 +154,8 @@ export default function NotesOnGrowth() {
               key={note.id}
               href={note.href}
               className="group snap-start shrink-0 rounded-[20px] p-6 lg:p-7 flex flex-col justify-end 
-                relative overflow-hidden cursor-pointer transition-all duration-300
-                bg-[#FAF9F6] border border-white/90 shadow-none hover:shadow-none focus-visible:shadow-none hover:-translate-y-1.5
+                relative overflow-hidden cursor-pointer transition-colors duration-300
+                bg-[#FAF9F6] border border-white/90 shadow-none hover:shadow-none focus-visible:shadow-none
                 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#226192] focus-visible:ring-offset-2
                 w-[280px] xs:w-[310px] sm:w-[330px] lg:w-[calc((100%-3*24px)/4)] lg:min-w-[calc((100%-3*24px)/4)] h-[440px] lg:h-[470px]"
             >
@@ -170,14 +170,14 @@ export default function NotesOnGrowth() {
                   fill
                   sizes="340px"
                   unoptimized={true}
-                  className="w-full h-full object-cover object-center pointer-events-none select-none"
+                  className="w-full h-full object-cover object-center pointer-events-none select-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                 />
               </div>
 
-              {/* BOTTOM: ARROW BUTTON */}
-              <div className="w-full flex items-center justify-start relative z-10">
-                <div className="w-10 h-10 rounded-full bg-[#226192] text-white flex items-center justify-center shadow-none transition-all duration-300 group-hover:bg-[#EF8557] group-hover:scale-110">
-                  <ArrowRight className="w-4 h-4 stroke-[2.4] transition-transform duration-300 group-hover:translate-x-0.5" />
+              {/* BOTTOM: RIGHT-ALIGNED ARROW BUTTON */}
+              <div className="w-full flex items-center justify-end relative z-10">
+                <div className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#226192] text-white flex items-center justify-center shrink-0 self-center shadow-none transition-all duration-300 group-hover:bg-[#EF8557] group-hover:scale-105">
+                  <ArrowRight className="w-4 h-4 stroke-[2.4] transition-transform duration-300 ease-out group-hover:-rotate-45" />
                 </div>
               </div>
             </Link>

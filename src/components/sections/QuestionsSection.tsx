@@ -117,7 +117,7 @@ function MobileCardItem({
       >
         <Link
           href={card.href}
-          className={`group w-full h-[430px] sm:h-[470px] max-h-[66dvh] rounded-[20px] p-6 lg:p-7 flex flex-col justify-between transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#226192] focus-visible:ring-offset-2 shadow-none hover:shadow-none focus-visible:shadow-none ${isCream
+          className={`group overflow-hidden w-full h-[430px] sm:h-[470px] max-h-[66dvh] rounded-[20px] p-6 lg:p-7 flex flex-col justify-between transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#226192] focus-visible:ring-offset-2 shadow-none hover:shadow-none focus-visible:shadow-none ${isCream
             ? "bg-[#FAF8F5] border border-[#121214]/10 text-[#121214]"
             : isTerracotta
               ? "bg-[#EF8557] text-white"
@@ -142,7 +142,7 @@ function MobileCardItem({
                 width={180}
                 height={180}
                 priority={index <= 2}
-                className="w-full h-full object-contain pointer-events-none select-none transition-transform duration-500 ease-out group-hover:scale-105 drop-shadow-none"
+                className="w-full h-full object-contain pointer-events-none select-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 drop-shadow-none"
               />
             </div>
           </div>
@@ -283,7 +283,7 @@ export default function QuestionsSection() {
                       width: `${cardWidth}px`,
                       minWidth: `${cardWidth}px`,
                     }}
-                    className={`group shrink-0 snap-start h-[430px] lg:h-[470px] xl:h-[500px] max-h-[62vh] rounded-[20px] p-6 lg:p-7 flex flex-col justify-between transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#226192] focus-visible:ring-offset-2 will-change-transform shadow-none hover:shadow-none focus-visible:shadow-none origin-center hover:scale-[1.02] ${isCream
+                    className={`group overflow-hidden shrink-0 snap-start h-[430px] lg:h-[470px] xl:h-[500px] max-h-[62vh] rounded-[20px] p-6 lg:p-7 flex flex-col justify-between transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#226192] focus-visible:ring-offset-2 shadow-none hover:shadow-none focus-visible:shadow-none ${isCream
                       ? "bg-[#FAF8F5] border border-[#121214]/10 text-[#121214]"
                       : isTerracotta
                         ? "bg-[#EF8557] text-white"
@@ -306,7 +306,7 @@ export default function QuestionsSection() {
                         width={150}
                         height={150}
                         priority={idx < 4}
-                        className="max-h-[120px] lg:max-h-[135px] w-auto h-auto object-contain pointer-events-none select-none transition-transform duration-500 ease-out group-hover:scale-105 drop-shadow-none"
+                        className="max-h-[120px] lg:max-h-[135px] w-auto h-auto object-contain pointer-events-none select-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 drop-shadow-none"
                       />
                     </div>
 

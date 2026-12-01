@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import SectionEyebrow from "@/components/ui/SectionEyebrow";
 
 interface SuccessStory {
@@ -85,7 +85,7 @@ export default function SuccessStories() {
               {/* CARD IMAGE FRAME (100% CLEAN IMAGE ONLY) */}
               <div className="relative w-full h-[380px] xs:h-[400px] lg:h-[420px] rounded-[20px] overflow-hidden 
                 bg-[#161618] border border-white/80 shadow-[0_12px_32px_rgba(18,18,20,0.06)] 
-                hover:shadow-[0_22px_44px_rgba(34,97,146,0.16)] transition-all duration-500 hover:-translate-y-1.5"
+                hover:shadow-[0_22px_44px_rgba(34,97,146,0.16)] transition-shadow duration-500"
               >
                 <Image
                   src={story.imageSrc}
@@ -93,7 +93,7 @@ export default function SuccessStories() {
                   fill
                   unoptimized={true}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover object-center pointer-events-none select-none transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover object-center pointer-events-none select-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                 />
               </div>
 
@@ -105,8 +105,8 @@ export default function SuccessStories() {
                 </h3>
 
                 {/* Circular Arrow Button */}
-                <div className="w-8 h-8 rounded-full bg-[#EF8557] text-white flex items-center justify-center shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-[#226192] shrink-0">
-                  <ArrowUpRight className="w-4 h-4 stroke-[2.4] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <div className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#EF8557] text-[#FFFDF7] flex items-center justify-center shrink-0 self-center shadow-none transition-all duration-300 group-hover:scale-105 group-hover:bg-[#226192]">
+                  <ArrowRight className="w-4 h-4 stroke-[2.4] transition-transform duration-300 ease-out group-hover:-rotate-45" />
                 </div>
               </div>
             </Link>

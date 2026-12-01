@@ -315,9 +315,24 @@ export default function ServicePage({ service }: { service: Service }) {
           <h2>Good to know.</h2>
           {s.faqs.map((f, i) => (
             <details key={i} open={i === 0}>
-              <summary>
-                {f.q}
-                <span className="pm" />
+              <summary className="flex items-center justify-between gap-4">
+                <span>{f.q}</span>
+                <span
+                  className="pm w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full inline-flex items-center justify-center leading-none"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    className="w-3.5 h-3.5 block"
+                  >
+                    <line x1="3" y1="8" x2="13" y2="8" />
+                    <line className="pm-v" x1="8" y1="3" x2="8" y2="13" />
+                  </svg>
+                </span>
               </summary>
               <p>{f.a}</p>
             </details>

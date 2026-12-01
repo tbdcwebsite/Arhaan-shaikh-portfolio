@@ -754,31 +754,25 @@
 }
 
 .svc .faq summary .pm {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1.6px solid #c9bfac;
-  display: grid;
-  place-items: center;
-  flex: none;
-  color: var(--orange-d);
-  font-size: 20px;
-  font-family: var(--display);
-  transition: background 0.18s, color 0.18s, border-color 0.18s;
+  border: 1.5px solid rgba(18, 18, 20, 0.2);
+  color: #EF8557;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.svc .faq summary .pm::after {
-  content: "+";
+.svc .faq summary .pm .pm-v {
+  transform-origin: center;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .svc .faq details[open] summary .pm {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: #fff;
+  background: #EF8557;
+  border-color: #EF8557;
+  color: #FFFDF7;
 }
 
-.svc .faq details[open] summary .pm::after {
-  content: "\2013";
+.svc .faq details[open] summary .pm .pm-v {
+  transform: rotate(90deg) scaleY(0);
+  opacity: 0;
 }
 
 .svc .faq p {

@@ -97,7 +97,7 @@ export default function Footer() {
   return (
     <footer
       style={{ backgroundColor: "#226192" }}
-      className="relative w-full text-white pt-16 sm:pt-[72px] md:pt-24 lg:pt-[120px] pb-12 sm:pb-16 px-5 sm:px-8 lg:px-16 overflow-hidden select-none"
+      className="relative w-full text-white pt-8 sm:pt-9 md:pt-12 lg:pt-[60px] pb-12 sm:pb-16 px-5 sm:px-8 lg:px-16 overflow-hidden select-none"
     >
       <div className="max-w-[1320px] mx-auto w-full relative z-10">
 

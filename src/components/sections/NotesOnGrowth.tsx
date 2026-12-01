@@ -114,7 +114,7 @@ export default function NotesOnGrowth() {
     <section
       id="journal"
       style={{ backgroundColor: "#EAE6DE" }}
-      className="relative w-full text-[#121214] py-[64px] sm:py-[72px] md:py-[96px] lg:py-[120px] px-5 sm:px-8 lg:px-16 select-none overflow-hidden"
+      className="relative w-full text-[#121214] py-8 sm:py-9 md:py-12 lg:py-[60px] px-5 sm:px-8 lg:px-16 select-none overflow-hidden"
     >
       <div className="max-w-[1320px] mx-auto w-full relative z-10">
 

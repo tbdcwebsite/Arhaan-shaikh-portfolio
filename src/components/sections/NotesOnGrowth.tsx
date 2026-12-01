@@ -36,7 +36,7 @@ const NOTES_DATA: GrowthNote[] = [
     id: "note-3",
     number: "03",
     title: "Bad Positioning Is Expensive",
-    imageSrc: "/blogs/Bad Positioning.png",
+    imageSrc: "/blogs/Bad positioning.png",
     alt: "Bad Positioning Is Expensive",
     href: "/blogs/bad-positioning-is-expensive",
   },

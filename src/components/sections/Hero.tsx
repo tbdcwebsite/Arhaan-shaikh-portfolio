@@ -18,13 +18,13 @@ export interface HeroSlide {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "slide-1",
-    desktopSrc: "/images/fadeaway.png",
-    mobileSrc: "/images/hero responsive.png",
+    desktopSrc: "/images/fadeawaydesktop.png",
+    mobileSrc: "/images/fadeawaymobile.png",
     alt: "Smart moves, real growth — Arhaan Shaikh, Growth Strategist",
   },
   {
     id: "slide-2",
-    desktopSrc: "/images/smartgrowth.png",
+    desktopSrc: "/images/smartgrowthdesktop.png",
     mobileSrc: "/images/smart growth mobile.png",
     alt: "Smart moves, real growth — Arhaan Shaikh, Growth Strategist",
   },

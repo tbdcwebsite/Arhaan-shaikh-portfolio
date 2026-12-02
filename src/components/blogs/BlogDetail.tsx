@@ -39,10 +39,40 @@ function PlusIcon({ open }: { open: boolean }) {
   );
 }
 
-function LinkedInIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
+function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.77v8.37H6.46v-8.37M7.84 6.2a1.62 1.62 0 0 0-1.63 1.62c0 .89.73 1.61 1.63 1.61.89 0 1.62-.72 1.62-1.61A1.63 1.63 0 0 0 7.84 6.2z" />
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function LinkedInIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
     </svg>
   );
 }
@@ -521,6 +551,32 @@ export default function BlogDetail({ blog, category }: BlogDetailProps) {
                 </span>
               )}
             </button>
+          </div>
+
+          {/* Connect Section (Profile Links from Footer) */}
+          <div className="text-[11px] font-sans font-bold uppercase tracking-[0.16em] text-[#6F6A5D] mb-3 mt-6">
+            Connect
+          </div>
+          <div className="flex items-center gap-2.5">
+            <a
+              href="https://in.linkedin.com/in/arhaan555"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Arhaan Shaikh on LinkedIn"
+              className="w-10 h-10 rounded-full border border-[#121214]/15 bg-white/70 hover:border-[#EF8557] hover:text-[#EF8557] text-[#6F6A5D] flex items-center justify-center transition-all duration-200 shadow-xs hover:shadow-sm"
+            >
+              <LinkedInIcon />
+            </a>
+
+            <a
+              href="https://www.instagram.com/arhaanshaikh.co/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Arhaan Shaikh on Instagram"
+              className="w-10 h-10 rounded-full border border-[#121214]/15 bg-white/70 hover:border-[#EF8557] hover:text-[#EF8557] text-[#6F6A5D] flex items-center justify-center transition-all duration-200 shadow-xs hover:shadow-sm"
+            >
+              <InstagramIcon />
+            </a>
           </div>
         </aside>
 

@@ -77,14 +77,6 @@ function LinkedInIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
-function XIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
-
 function LinkCopyIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   return (
     <svg
@@ -383,6 +375,7 @@ export default function BlogDetail({ blog, category }: BlogDetailProps) {
     new Set([category.slug])
   );
   const [copied, setCopied] = useState(false);
+  const [igCopied, setIgCopied] = useState(false);
 
   const toggleCategory = (slug: string) => {
     setOpenCategories((prev) => {
@@ -415,16 +408,27 @@ export default function BlogDetail({ blog, category }: BlogDetailProps) {
     }
   };
 
-  const handleShareX = () => {
-    if (typeof window !== "undefined") {
-      const url = encodeURIComponent(window.location.href);
-      const text = encodeURIComponent(blog.title);
-      window.open(
-        `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
-        "_blank",
-        "noopener,noreferrer"
-      );
+  const handleShareInstagram = async () => {
+    if (typeof window === "undefined") return;
+    const currentUrl = window.location.href;
+
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: blog.title, url: currentUrl });
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") {
+          return;
+        }
+      }
     }
+
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(currentUrl);
+      setIgCopied(true);
+      setTimeout(() => setIgCopied(false), 2500);
+    }
+    window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -515,7 +519,7 @@ export default function BlogDetail({ blog, category }: BlogDetailProps) {
             })}
           </nav>
 
-          {/* Share Section (44x44 tap targets) */}
+          {/* Share Section */}
           <div className="text-[11px] font-sans font-bold uppercase tracking-[0.16em] text-[#6F6A5D] mb-3 mt-7">
             Share
           </div>
@@ -524,25 +528,30 @@ export default function BlogDetail({ blog, category }: BlogDetailProps) {
               type="button"
               onClick={handleShareLinkedIn}
               aria-label="Share on LinkedIn"
-              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full border border-[#121214]/15 bg-white/70 hover:border-[#EF8557] hover:text-[#EF8557] text-[#6F6A5D] flex items-center justify-center transition-all duration-200 shadow-xs hover:shadow-sm"
+              className="w-10 h-10 rounded-full border border-[#121214]/15 bg-white/70 hover:border-[#EF8557] hover:text-[#EF8557] text-[#6F6A5D] flex items-center justify-center transition-all duration-200 shadow-xs hover:shadow-sm cursor-pointer"
             >
               <LinkedInIcon />
             </button>
 
             <button
               type="button"
-              onClick={handleShareX}
-              aria-label="Share on X"
-              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full border border-[#121214]/15 bg-white/70 hover:border-[#EF8557] hover:text-[#EF8557] text-[#6F6A5D] flex items-center justify-center transition-all duration-200 shadow-xs hover:shadow-sm"
+              onClick={handleShareInstagram}
+              aria-label="Share on Instagram"
+              className="w-10 h-10 rounded-full border border-[#121214]/15 bg-white/70 hover:border-[#EF8557] hover:text-[#EF8557] text-[#6F6A5D] flex items-center justify-center transition-all duration-200 shadow-xs hover:shadow-sm relative cursor-pointer"
             >
-              <XIcon />
+              <InstagramIcon />
+              {igCopied && (
+                <span className="absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded text-[10px] font-bold bg-[#121214] text-white whitespace-nowrap shadow-md pointer-events-none">
+                  Link copied for Instagram
+                </span>
+              )}
             </button>
 
             <button
               type="button"
               onClick={handleCopyUrl}
               aria-label="Copy Article Link"
-              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full border border-[#121214]/15 bg-white/70 hover:border-[#EF8557] hover:text-[#EF8557] text-[#6F6A5D] flex items-center justify-center transition-all duration-200 shadow-xs hover:shadow-sm relative"
+              className="w-10 h-10 rounded-full border border-[#121214]/15 bg-white/70 hover:border-[#EF8557] hover:text-[#EF8557] text-[#6F6A5D] flex items-center justify-center transition-all duration-200 shadow-xs hover:shadow-sm relative cursor-pointer"
             >
               <LinkCopyIcon />
               {copied && (
@@ -551,32 +560,6 @@ export default function BlogDetail({ blog, category }: BlogDetailProps) {
                 </span>
               )}
             </button>
-          </div>
-
-          {/* Connect Section (Profile Links from Footer) */}
-          <div className="text-[11px] font-sans font-bold uppercase tracking-[0.16em] text-[#6F6A5D] mb-3 mt-6">
-            Connect
-          </div>
-          <div className="flex items-center gap-2.5">
-            <a
-              href="https://in.linkedin.com/in/arhaan555"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Arhaan Shaikh on LinkedIn"
-              className="w-10 h-10 rounded-full border border-[#121214]/15 bg-white/70 hover:border-[#EF8557] hover:text-[#EF8557] text-[#6F6A5D] flex items-center justify-center transition-all duration-200 shadow-xs hover:shadow-sm"
-            >
-              <LinkedInIcon />
-            </a>
-
-            <a
-              href="https://www.instagram.com/arhaanshaikh.co/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Arhaan Shaikh on Instagram"
-              className="w-10 h-10 rounded-full border border-[#121214]/15 bg-white/70 hover:border-[#EF8557] hover:text-[#EF8557] text-[#6F6A5D] flex items-center justify-center transition-all duration-200 shadow-xs hover:shadow-sm"
-            >
-              <InstagramIcon />
-            </a>
           </div>
         </aside>
 

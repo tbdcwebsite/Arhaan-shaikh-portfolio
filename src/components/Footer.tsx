@@ -193,7 +193,7 @@ export default function Footer() {
 
           {/* COLUMN 2: EXPLORE */}
           <div className="flex flex-col items-start">
-            <h4 className="font-sans text-xs font-bold tracking-[0.12em] uppercase text-white mb-5">
+            <h4 className="font-sans text-xs sm:text-sm font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-4 sm:mb-5">
               EXPLORE
             </h4>
             <ul className="space-y-3 font-sans text-xs sm:text-sm tracking-wide text-white">
@@ -234,7 +234,7 @@ export default function Footer() {
 
           {/* COLUMN 3: EXPERTISE */}
           <div className="flex flex-col items-start">
-            <h4 className="font-sans text-xs font-bold tracking-[0.12em] uppercase text-white mb-5">
+            <h4 className="font-sans text-xs sm:text-sm font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-4 sm:mb-5">
               EXPERTISE
             </h4>
             <ul className="space-y-3 font-sans text-xs sm:text-sm text-white">
@@ -259,7 +259,15 @@ export default function Footer() {
                   href="/services/ecommerce"
                   className="py-1.5 inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-[#EF8557] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#226192] rounded"
                 >
-                  <span>E-Commerce & Q-Commerce</span>
+                  <span>E-Commerce &amp; Quick Commerce</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/marketing-and-content-strategy"
+                  className="py-1.5 inline-flex items-center gap-1.5 transition-colors duration-200 hover:text-[#EF8557] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#226192] rounded"
+                >
+                  <span>Marketing and Content Strategy</span>
                 </Link>
               </li>
               <li>
@@ -275,7 +283,7 @@ export default function Footer() {
 
           {/* COLUMN 4: CONTACT US */}
           <div className="flex flex-col items-start">
-            <h4 className="font-sans text-xs font-bold tracking-[0.12em] uppercase text-white mb-5">
+            <h4 className="font-sans text-xs sm:text-sm font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-4 sm:mb-5">
               CONTACT US
             </h4>
 
@@ -316,8 +324,20 @@ export default function Footer() {
         {/* ==============================================================
             BOTTOM DIVIDER & COPYRIGHT ROW (WITH LIVE TIME CLOCK)
             ============================================================== */}
-        <div className="w-full border-t border-white/15 pt-8 mt-12 flex flex-col md:flex-row items-center md:justify-between text-center md:text-left gap-4 text-xs text-white/60">
+        <div className="w-full border-t border-white/15 pt-8 mt-12 flex flex-col md:flex-row items-center text-center md:text-left md:justify-between gap-2 md:gap-4 text-xs text-white/60">
           <p className="text-white/60">© 2026 Arhaan Shaikh. All rights reserved.</p>
+
+          <p className="text-xs sm:text-sm text-[#FFFDF7]/70">
+            Designed and managed by{" "}
+            <a
+              href="https://thebombaydigitalcompany.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#FFFDF7] underline decoration-[#EF8557]/70 underline-offset-4 hover:text-[#EF8557] transition-colors duration-200"
+            >
+              The Bombay Digital Company
+            </a>
+          </p>
 
           {/* Live Clock Badge */}
           <div className="flex items-center gap-2 font-sans text-[11px] font-normal tracking-[0.06em] text-white/50" suppressHydrationWarning>

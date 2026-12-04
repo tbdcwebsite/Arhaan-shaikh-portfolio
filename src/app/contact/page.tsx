@@ -136,17 +136,17 @@ export default function ContactPage() {
             {/* Card 1: Email */}
             <div className="lg:col-span-4 rounded-[20px] bg-[#FFFDF7] border border-[#121214]/10 hover:border-[#EF8557]/55 transition-colors duration-300 p-6 sm:p-7 flex flex-col justify-between gap-6">
               <div>
-                <span className="block font-sans text-[11px] font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-3">
+                <span className="block font-sans text-xs font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-3">
                   EMAIL
                 </span>
                 <a
                   href="mailto:hello@arhaanshaikh.com?subject=Project%20Inquiry"
-                  className="font-serif not-italic font-normal text-[21px] sm:text-[23px] leading-[1.2] tracking-[-0.01em] text-[#121214] hover:text-[#EF8557] transition-colors duration-200 break-words inline-block"
+                  className="font-sans font-semibold text-[19px] sm:text-[21px] leading-[1.25] tracking-[-0.015em] text-[#121214] hover:text-[#EF8557] transition-colors duration-200 break-words inline-block"
                 >
                   hello@arhaanshaikh.com
                 </a>
               </div>
-              <p className="font-sans text-sm leading-[1.6] text-[#121214]/65">
+              <p className="font-sans font-normal text-sm leading-[1.6] text-[#121214]/65">
                 For new projects, collaborations and press. Replies usually within 24 hours.
               </p>
             </div>
@@ -154,18 +154,18 @@ export default function ContactPage() {
             {/* Card 2: Call / WhatsApp */}
             <div className="lg:col-span-4 rounded-[20px] bg-[#FFFDF7] border border-[#121214]/10 hover:border-[#EF8557]/55 transition-colors duration-300 p-6 sm:p-7 flex flex-col justify-between gap-6">
               <div>
-                <span className="block font-sans text-[11px] font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-3">
+                <span className="block font-sans text-xs font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-3">
                   CALL / WHATSAPP
                 </span>
                 <a
                   href="tel:+919152496555"
-                  className="font-serif not-italic font-normal text-[22px] sm:text-[24px] leading-[1.2] tracking-[-0.01em] text-[#121214] hover:text-[#EF8557] transition-colors duration-200 inline-block whitespace-nowrap"
+                  className="font-sans font-semibold text-[20px] sm:text-[22px] leading-[1.25] tracking-[-0.015em] text-[#121214] hover:text-[#EF8557] transition-colors duration-200 inline-block whitespace-nowrap tabular-nums"
                 >
                   +91 91524 96555
                 </a>
               </div>
               <div className="flex flex-col gap-3">
-                <p className="font-sans text-sm leading-[1.6] text-[#121214]/65">
+                <p className="font-sans font-normal text-sm leading-[1.6] text-[#121214]/65">
                   Mon–Sat, 10:00 AM – 7:00 PM IST. Prefer a quick chat? Message anytime.
                 </p>
                 <a
@@ -183,7 +183,7 @@ export default function ContactPage() {
             {/* Card 3: Follow Along */}
             <div className="md:col-span-2 lg:col-span-4 rounded-[20px] bg-[#FFFDF7] border border-[#121214]/10 hover:border-[#EF8557]/55 transition-colors duration-300 p-6 sm:p-7 flex flex-col justify-between gap-6">
               <div>
-                <span className="block font-sans text-[11px] font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-4">
+                <span className="block font-sans text-xs font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-4">
                   FOLLOW ALONG
                 </span>
                 <div className="flex items-center gap-3">
@@ -242,15 +242,15 @@ export default function ContactPage() {
             {/* Address Card */}
             <div className="lg:col-span-8 rounded-[20px] bg-[#FFFDF7] border border-[#121214]/10 hover:border-[#EF8557]/55 transition-colors duration-300 p-6 sm:p-7 flex flex-col justify-between gap-6">
               <div>
-                <span className="block font-sans text-[11px] font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-3">
+                <span className="block font-sans text-xs font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-3">
                   ADDRESS
                 </span>
-                <p className="font-serif not-italic font-normal text-[21px] sm:text-[24px] lg:text-[26px] leading-[1.35] tracking-[-0.01em] text-[#121214] max-w-[44ch]">
+                <p className="font-sans font-medium text-[18px] sm:text-[21px] lg:text-[23px] leading-[1.4] tracking-[-0.015em] text-[#121214] max-w-[46ch]">
                   The Bombay Digital Company, Plot no. 381, RSC Rd No. 1A, Gorai 2, Borivali West, Mumbai, Maharashtra 400091
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-[#121214]/8">
-                <p className="font-sans text-sm text-[#121214]/65">
+                <p className="font-sans font-normal text-sm text-[#121214]/65">
                   Near Axis Bank, opposite Shivneri building.
                 </p>
                 <a
@@ -268,7 +268,7 @@ export default function ContactPage() {
             {/* Local Time Card */}
             <div className="lg:col-span-4 rounded-[20px] bg-[#FFFDF7] border border-[#121214]/10 hover:border-[#EF8557]/55 transition-colors duration-300 p-6 sm:p-7 flex flex-col justify-between gap-6">
               <div>
-                <span className="block font-sans text-[11px] font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-3">
+                <span className="block font-sans text-xs font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-3">
                   LOCAL TIME
                 </span>
                 <MumbaiClock />

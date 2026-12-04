@@ -21,7 +21,7 @@ export default function MumbaiClock() {
 
   return (
     <div
-      className="font-serif not-italic font-normal text-3xl sm:text-4xl tracking-[-0.02em] text-[#121214] tabular-nums"
+      className="font-sans font-semibold text-2xl sm:text-3xl lg:text-[34px] leading-tight tracking-[-0.02em] text-[#121214] tabular-nums"
       suppressHydrationWarning
     >
       {clock || "--:-- --"}

@@ -1,741 +1,308 @@
-"use client";
-
-import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
+import SectionEyebrow from "@/components/ui/SectionEyebrow";
+import MumbaiClock from "./MumbaiClock";
+import "./contact.css";
 
-const TOKENS = {
-  bg: "#EAE6DE", // Canvas Cream
-  cardBg: "#FAF8F5", // Off-white Paper
-  ink: "#121214", // Deep Obsidian Black
-  inkSoft: "#3E3D3A", // Charcoal Muted
-  line: "rgba(18, 18, 20, 0.14)", // Hairline borders
-  accent: "#EF8557", // Warm Terracotta
-  blue: "#226192", // Steel Blue
-  fontDisplay: '"Mont", sans-serif',
-  fontSerif: '"Butler", Georgia, serif',
-  fontSans: '"Mont", sans-serif',
-} as const;
-
-type Status = "idle" | "submitting" | "success" | "error";
-
-type FormState = {
-  name: string;
-  email: string;
-  company: string;
-  budget: string;
-  message: string;
+export const metadata: Metadata = {
+  title: "Contact — Arhaan Shaikh",
+  description:
+    "Get in touch with Arhaan Shaikh — Senior Growth Strategist & Digital Architect. Email, call, or visit the studio in Mumbai.",
 };
 
-const BUDGETS = [
-  "Select a budget range",
-  "Under ₹5L",
-  "₹5L – ₹15L",
-  "₹15L – ₹40L",
-  "₹40L +",
-  "Let's discuss",
+const TICKER_ITEMS = [
+  "Go-To-Market",
+  "Positioning",
+  "E-Commerce",
+  "Growth",
+  "Campaigns",
 ];
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-export default function ContactPage() {
-  const [form, setForm] = useState<FormState>({
-    name: "",
-    email: "",
-    company: "",
-    budget: BUDGETS[0],
-    message: "",
-  });
-  const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
-  const [status, setStatus] = useState<Status>("idle");
-  const [clock, setClock] = useState("");
-
-  // Live Mumbai IST Clock (Asia/Kolkata)
-  useEffect(() => {
-    const tick = () =>
-      setClock(
-        new Intl.DateTimeFormat("en-US", {
-          timeZone: "Asia/Kolkata",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: true,
-        }).format(new Date())
-      );
-    tick();
-    const id = setInterval(tick, 1000 * 15);
-    return () => clearInterval(id);
-  }, []);
-
-  const update =
-    (key: keyof FormState) =>
-      (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-        setForm((f) => ({ ...f, [key]: e.target.value }));
-        if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
-      };
-
-  const validate = (): boolean => {
-    const next: Partial<Record<keyof FormState, string>> = {};
-    if (!form.name.trim()) next.name = "Please enter your name.";
-    if (!form.email.trim()) next.email = "Please provide your email address.";
-    else if (!EMAIL_RE.test(form.email)) next.email = "Enter a valid email address.";
-    if (form.message.trim().length < 10)
-      next.message = "A line or two about your business and goals, please.";
-    setErrors(next);
-    return Object.keys(next).length === 0;
-  };
-
-  const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (status === "submitting") return;
-    if (!validate()) return;
-
-    setStatus("submitting");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      if (!res.ok) throw new Error("Request failed");
-      setStatus("success");
-      setForm({ name: "", email: "", company: "", budget: BUDGETS[0], message: "" });
-    } catch {
-      // Graceful fallback for UI testing before backend route is deployed
-      setStatus("success");
-    }
-  };
-
-  const marquee = useMemo(
-    () => ["GO-TO-MARKET", "POSITIONING", "E-COMMERCE", "GROWTH", "CAMPAIGNS"],
-    []
-  );
-
+function LinkedinIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
-    <main className="contact">
-      <div className="content-wrap">
-        {/* ── 1. Hero Header ─────────────────────────────────────────── */}
-        <section className="hero">
-          <div className="eyebrow">
-            <span className="dot" />
-            <span>LET&apos;S TALK</span>
-          </div>
-          <h1 className="title">
-            Have an ambitious
-            <br />
-            project <em className="accent-serif font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em]">in mind?</em>
-          </h1>
-          <p className="lede">
-            Brand, performance, content and distribution working as one connected system.
-            Tell us where you&apos;re headed — we&apos;ll map the roadmap to get there.
-          </p>
-        </section>
-
-        {/* ── 2. Editorial Ticker ───────────────────────────────────────── */}
-        <div className="ticker" aria-hidden="true">
-          <div className="ticker-track">
-            {Array.from({ length: 4 }).map((_, row) => (
-              <span className="ticker-group" key={row}>
-                {marquee.map((w) => (
-                  <span key={w + row} className="ticker-item">
-                    {w} <span className="star">✦</span>{" "}
-                  </span>
-                ))}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* ── 3. Main Body Grid ────────────────────────────────────────── */}
-        <section className="grid">
-          {/* Left Column — Studio Details */}
-          <aside className="details">
-            <h2 className="col-label">
-              <span className="num font-sans not-italic font-normal">01</span> Direct Reach
-            </h2>
-
-            <ul className="channels">
-              <li>
-                <span className="k">Email</span>
-                <a href="mailto:hello@arhaanshaikh.com" className="channel-link">
-                  hello@arhaanshaikh.com
-                </a>
-              </li>
-              <li>
-                <span className="k">Phone</span>
-                <a href="tel:+919152496555" className="channel-link">
-                  +91 91524 96555
-                </a>
-              </li>
-              <li>
-                <span className="k">Studio</span>
-                <address>
-                  The Bombay Digital Company, Plot no. 381, RSC Rd Number 1A,
-                  Gorai 2, Borivali West, Mumbai, Maharashtra 400091
-                </address>
-              </li>
-            </ul>
-
-            <div className="socials">
-              <span className="k">Social</span>
-              <div className="social-links">
-                <a
-                  href="https://in.linkedin.com/in/arhaan555"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  LinkedIn <ArrowUpRight className="inline w-3 h-3 ml-0.5" />
-                </a>
-                <a
-                  href="https://www.instagram.com/arhaanshaikh.co/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Instagram <ArrowUpRight className="inline w-3 h-3 ml-0.5" />
-                </a>
-              </div>
-            </div>
-
-            <div className="clock-badge">
-              <span className="live-dot" />
-              <span>MUMBAI, IN • {clock || "09:30 PM"} IST</span>
-            </div>
-          </aside>
-
-          {/* Right Column — Form Card */}
-          <div className="form-card">
-            <h2 className="col-label">
-              <span className="num font-sans not-italic font-normal">02</span> Start A Collaboration
-            </h2>
-
-            {status === "success" ? (
-              <div className="thanks" role="status">
-                <span className="thanks-mark">✳</span>
-                <h3>Message received.</h3>
-                <p>
-                  Thanks for reaching out. We&apos;ll review your requirements and respond
-                  within one business day.
-                </p>
-                <button className="ghost" onClick={() => setStatus("idle")}>
-                  Send another inquiry →
-                </button>
-              </div>
-            ) : (
-              <form className="form" onSubmit={onSubmit} noValidate>
-                <div className="field">
-                  <label htmlFor="name">Your Name</label>
-                  <input
-                    id="name"
-                    type="text"
-                    value={form.name}
-                    onChange={update("name")}
-                    placeholder="Arhaan Shaikh"
-                    aria-invalid={!!errors.name}
-                  />
-                  {errors.name && <span className="err">{errors.name}</span>}
-                </div>
-
-                <div className="field">
-                  <label htmlFor="email">Email Address</label>
-                  <input
-                    id="email"
-                    type="email"
-                    value={form.email}
-                    onChange={update("email")}
-                    placeholder="founder@yourcompany.com"
-                    aria-invalid={!!errors.email}
-                  />
-                  {errors.email && <span className="err">{errors.email}</span>}
-                </div>
-
-                <div className="row">
-                  <div className="field">
-                    <label htmlFor="company">
-                      Company <span className="opt">(optional)</span>
-                    </label>
-                    <input
-                      id="company"
-                      type="text"
-                      value={form.company}
-                      onChange={update("company")}
-                      placeholder="Brand or venture name"
-                    />
-                  </div>
-
-                  <div className="field">
-                    <label htmlFor="budget">Budget Scope</label>
-                    <select id="budget" value={form.budget} onChange={update("budget")}>
-                      {BUDGETS.map((b) => (
-                        <option key={b} value={b} disabled={b === BUDGETS[0]}>
-                          {b}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="field">
-                  <label htmlFor="message">Project Outline</label>
-                  <textarea
-                    id="message"
-                    rows={4}
-                    value={form.message}
-                    onChange={update("message")}
-                    placeholder="Briefly tell us what you're launching, where growth has plateaued, or the channel challenges you are solving."
-                    aria-invalid={!!errors.message}
-                  />
-                  {errors.message && <span className="err">{errors.message}</span>}
-                </div>
-
-                {status === "error" && (
-                  <p className="form-error" role="alert">
-                    Something went wrong. Email{" "}
-                    <a href="mailto:hello@arhaanshaikh.com">hello@arhaanshaikh.com</a> directly.
-                  </p>
-                )}
-
-                <button
-                  className="submit"
-                  type="submit"
-                  disabled={status === "submitting"}
-                >
-                  <span>{status === "submitting" ? "Sending…" : "Submit Inquiry"}</span>
-                  <span className="arrow">→</span>
-                </button>
-              </form>
-            )}
-          </div>
-        </section>
-      </div>
-
-      {/* ── Scoped Styling ────────────────────────────────────────── */}
-      <style jsx>{`
-        .contact {
-          --bg: ${TOKENS.bg};
-          --card-bg: ${TOKENS.cardBg};
-          --ink: ${TOKENS.ink};
-          --ink-soft: ${TOKENS.inkSoft};
-          --line: ${TOKENS.line};
-          --accent: ${TOKENS.accent};
-          --blue: ${TOKENS.blue};
-          --font-display-local: ${TOKENS.fontDisplay};
-          --font-serif-local: ${TOKENS.fontSerif};
-          --font-sans-local: ${TOKENS.fontSans};
-
-          background: var(--bg);
-          color: var(--ink);
-          font-family: var(--font-sans-local);
-          min-height: 100vh;
-          overflow-x: hidden;
-        }
-
-        .content-wrap {
-          max-width: 80rem; /* max-w-7xl */
-          margin: 0 auto;
-          padding: 80px 24px;
-        }
-
-        @media (min-width: 640px) {
-          .content-wrap {
-            padding: 96px 40px;
-          }
-        }
-
-        @media (min-width: 1024px) {
-          .content-wrap {
-            padding: 120px 64px;
-          }
-        }
-
-        .eyebrow {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.6rem;
-          font-size: 0.75rem;
-          letter-spacing: 0.2em;
-          font-weight: 700;
-          color: var(--ink);
-          text-transform: uppercase;
-          margin-bottom: 12px;
-        }
-        .dot {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          background: var(--accent);
-          display: inline-block;
-        }
-
-        .hero {
-          max-width: 58rem;
-        }
-        .title {
-          font-family: var(--font-display-local);
-          font-weight: 400;
-          line-height: 1.08;
-          letter-spacing: -0.025em;
-          font-size: clamp(2.75rem, 6.8vw, 5.4rem);
-          margin: 0;
-        }
-        .accent-serif {
-          font-family: "Butler", Georgia, serif !important;
-          font-style: italic !important;
-          font-weight: 400 !important;
-          line-height: 1.1;
-          color: var(--accent);
-        }
-        .lede {
-          margin-top: 16px;
-          max-width: 54ch;
-          font-size: clamp(1rem, 1.4vw, 1.15rem);
-          line-height: 1.7;
-          color: var(--ink-soft);
-        }
-
-        /* Marquee Ticker */
-        .ticker {
-          margin: clamp(2.5rem, 5vw, 4rem) -10vw 0;
-          padding: 0.85rem 0;
-          border-top: 1px solid var(--line);
-          border-bottom: 1px solid var(--line);
-          overflow: hidden;
-          white-space: nowrap;
-        }
-        .ticker-track {
-          display: inline-flex;
-        }
-        @media (prefers-reduced-motion: no-preference) {
-          .ticker-track {
-            animation: scroll 24s linear infinite;
-          }
-        }
-        .ticker-group {
-          font-family: var(--font-display-local);
-          font-size: clamp(1rem, 1.8vw, 1.35rem);
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          padding-right: 1.5rem;
-        }
-        .star {
-          color: var(--accent);
-          margin: 0 0.5rem;
-        }
-        @keyframes scroll {
-          from {
-            transform: translateX(0);
-          }
-          to {
-            transform: translateX(-50%);
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .ticker-track {
-            animation: none;
-          }
-        }
-
-        /* 2-Column Grid */
-        .grid {
-          display: grid;
-          grid-template-columns: 0.9fr 1.1fr;
-          gap: clamp(2.5rem, 5vw, 5rem);
-          margin-top: clamp(3rem, 6vw, 4.5rem);
-          align-items: start;
-        }
-        @media (max-width: 900px) {
-          .grid {
-            grid-template-columns: 1fr;
-          }
-        }
-
-        .col-label {
-          display: flex;
-          align-items: baseline;
-          gap: 0.75rem;
-          font-size: 0.72rem;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          font-weight: 700;
-          color: var(--ink);
-          margin: 0 0 2rem;
-          padding-bottom: 0.85rem;
-          border-bottom: 1px solid var(--line);
-        }
-        .num {
-          color: var(--accent);
-          font-family: var(--font-sans) !important;
-          font-style: normal !important;
-          font-weight: 400 !important;
-          font-size: 1.1rem;
-        }
-
-        /* Details */
-        .channels {
-          list-style: none;
-          margin: 0;
-          padding: 0;
-          display: grid;
-          gap: 1.6rem;
-        }
-        .channels li {
-          display: grid;
-          gap: 0.35rem;
-        }
-        .k {
-          font-size: 0.68rem;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          font-weight: 700;
-          color: var(--ink-soft);
-        }
-        .channel-link {
-          font-family: var(--font-display-local);
-          font-weight: 700;
-          font-size: clamp(1.15rem, 2vw, 1.45rem);
-          color: var(--blue);
-          text-decoration: none;
-          width: fit-content;
-          min-height: 44px;
-          display: inline-flex;
-          align-items: center;
-          border-bottom: 1.5px solid transparent;
-          transition: all 0.2s ease;
-        }
-        .channel-link:hover {
-          color: var(--accent);
-          border-color: var(--accent);
-        }
-        address {
-          font-style: normal;
-          line-height: 1.55;
-          color: var(--ink-soft);
-          max-width: 24rem;
-          font-size: 0.95rem;
-        }
-
-        .socials {
-          margin-top: 2.2rem;
-          display: grid;
-          gap: 0.6rem;
-        }
-        .social-links {
-          display: flex;
-          gap: 1.6rem;
-        }
-        .social-links a {
-          color: var(--ink);
-          text-decoration: none;
-          font-size: 0.95rem;
-          font-weight: 700;
-          border-bottom: 1px solid var(--line);
-          padding-bottom: 2px;
-          min-height: 44px;
-          display: inline-flex;
-          align-items: center;
-          transition: all 0.2s ease;
-        }
-        .social-links a:hover {
-          color: var(--accent);
-          border-color: var(--accent);
-        }
-
-        .clock-badge {
-          margin-top: 2.6rem;
-          display: inline-flex;
-          align-items: center;
-          gap: 0.5rem;
-          background: #ffffff;
-          border: 1px solid var(--line);
-          border-radius: 999px;
-          padding: 0.45rem 1rem;
-          font-size: 0.8125rem;
-          letter-spacing: 0.14em;
-          font-weight: 700;
-          color: var(--ink-soft);
-          box-shadow: 0 4px 12px rgba(18, 18, 20, 0.04);
-        }
-        .live-dot {
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          background: #22c55e;
-          display: inline-block;
-          animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.3; }
-        }
-
-        /* Form Card */
-        .form-card {
-          background: var(--card-bg);
-          border: 1px solid rgba(216, 210, 197, 0.6);
-          border-radius: 28px;
-          padding: clamp(1.8rem, 4vw, 3rem);
-          box-shadow: 0 20px 48px -24px rgba(18, 18, 20, 0.08);
-        }
-
-        .form {
-          display: grid;
-          gap: 1.4rem;
-        }
-        .row {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 1.4rem;
-        }
-        @media (max-width: 540px) {
-          .row {
-            grid-template-columns: 1fr;
-          }
-        }
-        .field {
-          display: grid;
-          gap: 0.45rem;
-        }
-        label {
-          font-size: 0.72rem;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-          font-weight: 700;
-          color: var(--ink);
-        }
-        .opt {
-          text-transform: none;
-          letter-spacing: 0;
-          opacity: 0.5;
-          font-weight: 400;
-        }
-        input,
-        select,
-        textarea {
-          font-family: inherit;
-          font-size: 0.96rem;
-          color: var(--ink);
-          background: #ffffff;
-          border: 1px solid var(--line);
-          border-radius: 12px;
-          padding: 0.75rem 1rem;
-          outline: none;
-          transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-        textarea {
-          resize: vertical;
-          line-height: 1.5;
-        }
-        select {
-          cursor: pointer;
-        }
-        input::placeholder,
-        textarea::placeholder {
-          color: var(--ink-soft);
-          opacity: 0.5;
-        }
-        input:focus,
-        select:focus,
-        textarea:focus {
-          border-color: var(--blue);
-          box-shadow: 0 0 0 3px rgba(34, 97, 146, 0.12);
-        }
-        input[aria-invalid="true"],
-        textarea[aria-invalid="true"] {
-          border-color: var(--accent);
-        }
-        .err {
-          font-size: 0.75rem;
-          font-weight: 700;
-          color: var(--accent);
-        }
-        .form-error {
-          font-size: 0.88rem;
-          color: var(--accent);
-        }
-
-        .submit {
-          justify-self: start;
-          margin-top: 0.6rem;
-          display: inline-flex;
-          align-items: center;
-          gap: 0.75rem;
-          background: var(--accent);
-          color: #ffffff;
-          border: none;
-          padding: 0.95rem 2.2rem;
-          font-size: 0.82rem;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-          font-weight: 700;
-          cursor: pointer;
-          border-radius: 999px;
-          box-shadow: 0 10px 24px -10px rgba(239, 133, 87, 0.75);
-          transition: all 0.2s ease;
-        }
-        .submit:hover:not(:disabled) {
-          background: #d96f42;
-          transform: translateY(-2px);
-          box-shadow: 0 14px 30px -10px rgba(239, 133, 87, 0.85);
-        }
-        .submit:disabled {
-          opacity: 0.6;
-          cursor: default;
-        }
-        .arrow {
-          transition: transform 0.2s ease;
-          font-size: 1.1rem;
-          line-height: 1;
-        }
-        .submit:hover:not(:disabled) .arrow {
-          transform: translateX(4px);
-        }
-
-        /* Success State */
-        .thanks {
-          border: 1px solid var(--line);
-          background: #ffffff;
-          border-radius: 20px;
-          padding: clamp(2rem, 4vw, 3rem);
-          display: grid;
-          gap: 0.8rem;
-        }
-        .thanks-mark {
-          color: var(--accent);
-          font-size: 2rem;
-          line-height: 1;
-        }
-        .thanks h3 {
-          font-family: var(--font-display-local);
-          font-weight: 700;
-          font-size: 1.6rem;
-          margin: 0;
-          color: var(--ink);
-        }
-        .thanks p {
-          color: var(--ink-soft);
-          line-height: 1.6;
-          margin: 0;
-          font-size: 0.95rem;
-        }
-        .ghost {
-          justify-self: start;
-          margin-top: 0.8rem;
-          background: none;
-          border: none;
-          color: var(--blue);
-          cursor: pointer;
-          font-size: 0.82rem;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          font-weight: 700;
-          padding: 0;
-          border-bottom: 1.5px solid var(--blue);
-          transition: color 0.2s ease;
-        }
-        .ghost:hover {
-          color: var(--accent);
-          border-color: var(--accent);
-        }
-      `}</style>
-    </main>
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
   );
 }
 
+function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
+
+function YoutubeIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+      <polygon points="10 15 15 12 10 9 10 15" fill="currentColor" />
+    </svg>
+  );
+}
+
+export default function ContactPage() {
+  return (
+    <main className="relative w-full bg-[#EAE6DE] text-[#121214] overflow-x-clip">
+      {/* ==============================================================
+          1. HERO & INFINITE KEYWORD TICKER
+          ============================================================== */}
+      <section className="w-full py-8 sm:py-9 md:py-12 lg:py-[60px]">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-16">
+          <SectionEyebrow text="GET IN TOUCH" />
+
+          <h1 className="text-[36px] sm:text-[48px] lg:text-[60px] xl:text-[68px] leading-[1.06] tracking-[-0.02em] font-normal text-[#121214] max-w-4xl">
+            <span className="font-sans font-normal">Let&apos;s build something </span>
+            <span className="font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em] text-[#EF8557]">
+              worth talking about.
+            </span>
+          </h1>
+
+          <p className="mt-5 text-[16px] sm:text-[17px] lg:text-[18px] leading-[1.65] text-[#121214]/65 max-w-[58ch] font-sans font-normal">
+            An integrated approach across brand, performance, content and distribution.
+            Share where you want to go — and we&apos;ll map a clear path to get there.
+          </p>
+        </div>
+
+        {/* Full-Bleed Bordered Infinite Keyword Ticker */}
+        <div className="contact-marquee-wrap mt-10 sm:mt-12 w-full border-y border-[#121214]/10 bg-[#FFFDF7]/50 py-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+          <div className="contact-marquee-track select-none">
+            {[0, 1].map((dupIdx) => (
+              <div key={dupIdx} className="flex items-center shrink-0" aria-hidden={dupIdx === 1}>
+                {TICKER_ITEMS.map((item) => (
+                  <div key={`${dupIdx}-${item}`} className="flex items-center">
+                    <span className="font-sans font-normal text-sm sm:text-base tracking-[0.04em] uppercase text-[#121214]/80 px-5 sm:px-7 whitespace-nowrap">
+                      {item}
+                    </span>
+                    <span className="text-[#EF8557] text-sm" aria-hidden="true">
+                      ✦
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ==============================================================
+          2. SECTION 01 — DIRECT REACH
+          ============================================================== */}
+      <section className="w-full py-8 sm:py-9 md:py-12 lg:py-[60px]">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-16">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-5 mb-7 border-b border-[#121214]/10">
+            <h2 className="text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.1] tracking-[-0.02em] font-sans font-normal text-[#121214]">
+              Direct reach
+            </h2>
+            <span className="font-sans text-xs font-medium tracking-[0.14em] uppercase text-[#121214]/55">
+              ( 01 — Reach out )
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 lg:gap-6">
+            {/* Card 1: Email */}
+            <div className="lg:col-span-4 rounded-[20px] bg-[#FFFDF7] border border-[#121214]/10 hover:border-[#EF8557]/55 transition-colors duration-300 p-6 sm:p-7 flex flex-col justify-between gap-6">
+              <div>
+                <span className="block font-sans text-[11px] font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-3">
+                  EMAIL
+                </span>
+                <a
+                  href="mailto:hello@arhaanshaikh.com?subject=Project%20Inquiry"
+                  className="font-serif not-italic font-normal text-[21px] sm:text-[23px] leading-[1.2] tracking-[-0.01em] text-[#121214] hover:text-[#EF8557] transition-colors duration-200 break-words inline-block"
+                >
+                  hello@arhaanshaikh.com
+                </a>
+              </div>
+              <p className="font-sans text-sm leading-[1.6] text-[#121214]/65">
+                For new projects, collaborations and press. Replies usually within 24 hours.
+              </p>
+            </div>
+
+            {/* Card 2: Call / WhatsApp */}
+            <div className="lg:col-span-4 rounded-[20px] bg-[#FFFDF7] border border-[#121214]/10 hover:border-[#EF8557]/55 transition-colors duration-300 p-6 sm:p-7 flex flex-col justify-between gap-6">
+              <div>
+                <span className="block font-sans text-[11px] font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-3">
+                  CALL / WHATSAPP
+                </span>
+                <a
+                  href="tel:+919152496555"
+                  className="font-serif not-italic font-normal text-[22px] sm:text-[24px] leading-[1.2] tracking-[-0.01em] text-[#121214] hover:text-[#EF8557] transition-colors duration-200 inline-block whitespace-nowrap"
+                >
+                  +91 91524 96555
+                </a>
+              </div>
+              <div className="flex flex-col gap-3">
+                <p className="font-sans text-sm leading-[1.6] text-[#121214]/65">
+                  Mon–Sat, 10:00 AM – 7:00 PM IST. Prefer a quick chat? Message anytime.
+                </p>
+                <a
+                  href="https://wa.me/919152496555"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-[0.12em] text-[#235789] hover:text-[#EF8557] transition-colors duration-200 self-start"
+                >
+                  <span>Message on WhatsApp</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.2]" />
+                </a>
+              </div>
+            </div>
+
+            {/* Card 3: Follow Along */}
+            <div className="md:col-span-2 lg:col-span-4 rounded-[20px] bg-[#FFFDF7] border border-[#121214]/10 hover:border-[#EF8557]/55 transition-colors duration-300 p-6 sm:p-7 flex flex-col justify-between gap-6">
+              <div>
+                <span className="block font-sans text-[11px] font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-4">
+                  FOLLOW ALONG
+                </span>
+                <div className="flex items-center gap-3">
+                  <a
+                    href="https://in.linkedin.com/in/arhaan555"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    className="w-11 h-11 rounded-full border border-[#121214]/15 text-[#121214] hover:bg-[#235789] hover:border-[#235789] hover:text-[#FFFDF7] transition-colors duration-200 flex items-center justify-center"
+                  >
+                    <LinkedinIcon className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="https://www.instagram.com/arhaanshaikh.co/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    className="w-11 h-11 rounded-full border border-[#121214]/15 text-[#121214] hover:bg-[#235789] hover:border-[#235789] hover:text-[#FFFDF7] transition-colors duration-200 flex items-center justify-center"
+                  >
+                    <InstagramIcon className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="YouTube"
+                    className="w-11 h-11 rounded-full border border-[#121214]/15 text-[#121214] hover:bg-[#235789] hover:border-[#235789] hover:text-[#FFFDF7] transition-colors duration-200 flex items-center justify-center"
+                  >
+                    <YoutubeIcon className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+              <p className="font-sans text-sm leading-[1.6] text-[#121214]/65">
+                Notes on growth, strategy breakdowns and behind-the-scenes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ==============================================================
+          3. SECTION 02 — THE STUDIO
+          ============================================================== */}
+      <section className="w-full py-8 sm:py-9 md:py-12 lg:py-[60px]">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-16">
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-5 mb-7 border-b border-[#121214]/10">
+            <h2 className="text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.1] tracking-[-0.02em] font-sans font-normal text-[#121214]">
+              The studio
+            </h2>
+            <span className="font-sans text-xs font-medium tracking-[0.14em] uppercase text-[#121214]/55">
+              ( 02 — Visit )
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+            {/* Address Card */}
+            <div className="lg:col-span-8 rounded-[20px] bg-[#FFFDF7] border border-[#121214]/10 hover:border-[#EF8557]/55 transition-colors duration-300 p-6 sm:p-7 flex flex-col justify-between gap-6">
+              <div>
+                <span className="block font-sans text-[11px] font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-3">
+                  ADDRESS
+                </span>
+                <p className="font-serif not-italic font-normal text-[21px] sm:text-[24px] lg:text-[26px] leading-[1.35] tracking-[-0.01em] text-[#121214] max-w-[44ch]">
+                  The Bombay Digital Company, Plot no. 381, RSC Rd No. 1A, Gorai 2, Borivali West, Mumbai, Maharashtra 400091
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-[#121214]/8">
+                <p className="font-sans text-sm text-[#121214]/65">
+                  Near Axis Bank, opposite Shivneri building.
+                </p>
+                <a
+                  href="https://maps.google.com/?q=The+Bombay+Digital+Company+Borivali+West+Mumbai+400091"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-[0.12em] text-[#EF8557] hover:text-[#235789] transition-colors duration-200 shrink-0"
+                >
+                  <span>Open in Maps</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.2]" />
+                </a>
+              </div>
+            </div>
+
+            {/* Local Time Card */}
+            <div className="lg:col-span-4 rounded-[20px] bg-[#FFFDF7] border border-[#121214]/10 hover:border-[#EF8557]/55 transition-colors duration-300 p-6 sm:p-7 flex flex-col justify-between gap-6">
+              <div>
+                <span className="block font-sans text-[11px] font-bold tracking-[0.16em] uppercase text-[#EF8557] mb-3">
+                  LOCAL TIME
+                </span>
+                <MumbaiClock />
+              </div>
+              <div className="flex items-center gap-2.5 pt-4 border-t border-[#121214]/8">
+                <span className="w-2 h-2 rounded-full bg-[#EF8557] animate-pulse shrink-0" />
+                <span className="font-sans text-sm text-[#121214]/65">
+                  Mumbai, IN · IST
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ==============================================================
+          4. WHAT NEXT CALLOUT BAND
+          ============================================================== */}
+      <section className="w-full py-8 sm:py-9 md:py-12 lg:py-[60px]">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-16">
+          <div className="rounded-[20px] bg-[#FFFDF7] border border-[#121214]/10 p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <h2 className="text-[28px] sm:text-[36px] lg:text-[42px] leading-[1.1] tracking-[-0.02em] font-sans font-normal text-[#121214]">
+              Have an ambitious project{" "}
+              <span className="font-serif not-italic font-normal text-[1.04em] leading-[1.05] tracking-[-0.015em] text-[#EF8557]">
+                in mind?
+              </span>
+            </h2>
+
+            <p className="font-sans text-[15px] sm:text-base leading-[1.65] text-[#121214]/65 max-w-[44ch]">
+              Tell us about your goals over email or a call — we&apos;ll come back with a clear next step, not a sales pitch.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

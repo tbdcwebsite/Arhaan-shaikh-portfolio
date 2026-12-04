@@ -540,12 +540,13 @@ export default function AnimatedCaseStudyShowcase({
               priority
               unoptimized={true}
               sizes="(max-width: 860px) 100vw, 40vw"
-              className="object-cover object-center select-none pointer-events-none"
+              className="object-cover object-top select-none pointer-events-none"
             />
           ) : (
             <div className="w-full h-full bg-[#143A73]" aria-label={config.heroAlt} />
           )}
         </div>
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/35 via-transparent to-transparent z-[3]" aria-hidden="true" />
         <div className="cs-hero-vignette" />
         <div className="cs-hero-sweep" />
         <div className="cs-hero-edge" />
@@ -627,8 +628,8 @@ export default function AnimatedCaseStudyShowcase({
 
           {/* Optional Video Film Frame (e.g., airpay money — Safalta ka Sukoon) */}
           {config.videoCard && (
-            <div className="rounded-2xl border border-white/15 bg-[#0c2448]/70 p-3.5 xl:p-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-2xl border border-white/15 bg-[#0c2448]/70 p-4 lg:p-3.5 xl:p-4">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div className="min-w-0">
                   <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#EF8557]">
                     {config.videoCard.eyebrow}
@@ -646,17 +647,17 @@ export default function AnimatedCaseStudyShowcase({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${config.videoCard.title} on YouTube`}
-                  className="group relative w-full h-40 sm:w-36 sm:h-20 xl:w-44 xl:h-24 shrink-0 rounded-xl bg-[#143A73] border border-white/15 flex items-center justify-center overflow-hidden hover:border-[#EF8557] transition-colors"
+                  className="group relative w-full aspect-video lg:aspect-auto lg:w-44 lg:h-24 shrink-0 rounded-xl bg-[#0d1b2e] border border-white/15 flex items-center justify-center overflow-hidden hover:border-[#EF8557] transition-colors"
                 >
                   {config.videoCard.thumbnailSrc && (
                     <img
                       src={config.videoCard.thumbnailSrc}
                       alt={`${config.videoCard.title} — YouTube Thumbnail`}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                      className="w-full h-full object-contain sm:object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                     />
                   )}
                   <span className="absolute inset-0 bg-black/20 pointer-events-none" aria-hidden="true" />
-                  <span className="relative z-10 w-11 h-11 rounded-full bg-[#EF8557] text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300">
+                  <span className="absolute z-10 w-11 h-11 rounded-full bg-[#EF8557] text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300">
                     <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current translate-x-0.5" aria-hidden="true">
                       <polygon points="6 4 20 12 6 20 6 4" />
                     </svg>

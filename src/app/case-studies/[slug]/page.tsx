@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 import { CASE_STUDIES } from "@/lib/case-studies";
 import AnimatedCaseStudyShowcase, {
   CARLOS_PHILIP_CONFIG,
+  AIRPAY_MONEY_CONFIG,
   THATGAL_CONFIG,
   LIVING_SPACES_CONFIG,
 } from "@/components/case-studies/AnimatedCaseStudyShowcase";
@@ -44,14 +45,21 @@ export default async function CaseStudyPage({ params }: Props) {
     notFound();
   }
 
-  if (slug === "carlos-philip" || slug === "thatgal" || slug === "living-spaces") {
+  if (
+    slug === "carlos-philip" ||
+    slug === "airpay-money" ||
+    slug === "thatgal" ||
+    slug === "living-spaces"
+  ) {
     const fontClasses = `${playfairDisplay.variable} ${cormorantGaramond.variable} ${montserrat.variable} ${fraunces.variable}`;
     const config =
-      slug === "thatgal"
-        ? THATGAL_CONFIG
-        : slug === "living-spaces"
-          ? LIVING_SPACES_CONFIG
-          : CARLOS_PHILIP_CONFIG;
+      slug === "airpay-money"
+        ? AIRPAY_MONEY_CONFIG
+        : slug === "thatgal"
+          ? THATGAL_CONFIG
+          : slug === "living-spaces"
+            ? LIVING_SPACES_CONFIG
+            : CARLOS_PHILIP_CONFIG;
     return (
       <AnimatedCaseStudyShowcase
         config={config}

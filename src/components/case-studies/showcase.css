@@ -73,6 +73,49 @@
   line-height: 1.42;
 }
 
+.cs-showcase[data-theme="airpay"] {
+  --panel-a: #143A73;
+  --panel-b: #0c2448;
+  --gold: #EF8557;
+  --gold-soft: #f5a07a;
+  --gold-deep: #d96f42;
+  --card: #f6f2ea;
+  --card-ink: #121214;
+  --card-sub: #6f6a5d;
+  --headline: #fffdf7;
+  --quote: #e8edf5;
+  --hl: #EF8557;
+  --foot-bg: #f6f2ea;
+  --foot-ink: #121214;
+  --tag-a: #EF8557;
+  --tag-b: #d96f42;
+  --tag-ink: #fffdf7;
+  --hero-w: 38%;
+}
+
+.cs-showcase[data-theme="airpay"] .cs-brand-name {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-size: clamp(30px, 3.2vw, 46px);
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--headline);
+  animation: none;
+}
+
+.cs-showcase[data-theme="airpay"] .cs-brand-name-accent {
+  color: var(--gold);
+}
+
+.cs-showcase[data-theme="airpay"] .cs-quote {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(18px, 1.65vw, 24px);
+  line-height: 1.42;
+}
+
 .cs-showcase[data-theme="thatgal"] {
   --panel-a: #3a1420;
   --panel-b: #230c14;

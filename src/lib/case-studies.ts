@@ -13,10 +13,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     banner: "/case studies/carlos-banner.png",
   },
   {
-    slug: "atrangi",
-    title: "Atrangi",
-    thumbnail: "/case studies/atrangi.png",
-    banner: "/case studies/atrangi-banner.png",
+    slug: "airpay-money",
+    title: "Airpay Money",
+    thumbnail: "/case studies/Airpay money.png",
+    banner: "",
   },
   {
     slug: "thatgal",

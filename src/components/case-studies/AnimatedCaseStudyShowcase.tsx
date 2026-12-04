@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import "./showcase.css";
 
-export type ShowcaseTheme = "carlos" | "living" | "thatgal";
+export type ShowcaseTheme = "carlos" | "airpay" | "living" | "thatgal";
 
 export interface ShowcaseStat {
   id: string;
@@ -21,17 +21,26 @@ export interface ShowcaseStat {
   delay: string;
 }
 
+export interface ShowcaseVideoCard {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  youtubeUrl: string;
+  meta: string;
+}
+
 export interface AnimatedCaseStudyConfig {
   theme: ShowcaseTheme;
   brandName: string;
   brandNameAccent?: string;
-  emblemIcon?: "watch" | "thatgal" | "living";
+  emblemIcon?: "watch" | "airpay" | "thatgal" | "living";
   showCaseBadge?: boolean;
-  heroImage: string;
+  heroImage?: string;
   heroAlt: string;
   quoteBefore: string;
   quoteHighlight: string;
   quoteAfter?: string;
+  videoCard?: ShowcaseVideoCard;
   stats: ShowcaseStat[];
   tags: string[];
   badgeTop: string;
@@ -186,6 +195,81 @@ export const THATGAL_CONFIG: AnimatedCaseStudyConfig = {
   ],
   badgeTop: "Growth That",
   badgeBottom: "Compounds",
+};
+
+export const AIRPAY_MONEY_CONFIG: AnimatedCaseStudyConfig = {
+  theme: "airpay",
+  brandName: "airpay ",
+  brandNameAccent: "money",
+  emblemIcon: "airpay",
+  showCaseBadge: false,
+  heroImage: "",
+  heroAlt: "airpay money — Safalta ka Sukoon festive film campaign",
+  quoteBefore:
+    "“How The Bombay Digital Company turned airpay money's promise of financial wellness into a festive film people felt — and carried it to ",
+  quoteHighlight: "7.3M+ views across YouTube & Instagram",
+  quoteAfter: ".”",
+  videoCard: {
+    eyebrow: "The Work · TVC / DVC Film",
+    title: "Watch Safalta ka Sukoon",
+    subtitle: "The festive-season brand film at the heart of the campaign.",
+    youtubeUrl: "https://youtu.be/N0GNWaJRCL4",
+    meta: "2.7M views • 45-sec hero edit • airpay money · YouTube",
+  },
+  stats: [
+    {
+      id: "total-views",
+      target: 7.3,
+      decimals: 1,
+      suffix: "M+",
+      label: "Total Video Views",
+      icon: "eye",
+      delay: "0.10s",
+    },
+    {
+      id: "hero-views",
+      target: 2.7,
+      decimals: 1,
+      suffix: "M",
+      label: "Hero Film Views",
+      icon: "trend",
+      delay: "0.18s",
+    },
+    {
+      id: "million-videos",
+      target: 4,
+      decimals: 0,
+      label: "Videos Over 1M Views",
+      icon: "bar",
+      delay: "0.26s",
+    },
+    {
+      id: "reel-likes",
+      target: 8,
+      decimals: 0,
+      suffix: "K+",
+      label: "Instagram Reel Likes",
+      icon: "star",
+      delay: "0.34s",
+    },
+    {
+      id: "films",
+      target: 11,
+      decimals: 0,
+      label: "Films & Cut-downs",
+      icon: "file",
+      delay: "0.42s",
+    },
+  ],
+  tags: [
+    "TVC / DVC Film",
+    "YouTube Shorts",
+    "Instagram Reels",
+    "Festive Storytelling",
+    "Social-First",
+  ],
+  badgeTop: "Stories That",
+  badgeBottom: "Resonate",
 };
 
 export const LIVING_SPACES_CONFIG: AnimatedCaseStudyConfig = {
@@ -446,15 +530,19 @@ export default function AnimatedCaseStudyShowcase({
       {/* Left Hero Panel */}
       <div className="cs-hero">
         <div className="cs-hero-img-wrap">
-          <Image
-            src={config.heroImage}
-            alt={config.heroAlt}
-            fill
-            priority
-            unoptimized={true}
-            sizes="(max-width: 860px) 100vw, 40vw"
-            className="object-cover object-center select-none pointer-events-none"
-          />
+          {config.heroImage ? (
+            <Image
+              src={config.heroImage}
+              alt={config.heroAlt}
+              fill
+              priority
+              unoptimized={true}
+              sizes="(max-width: 860px) 100vw, 40vw"
+              className="object-cover object-center select-none pointer-events-none"
+            />
+          ) : (
+            <div className="w-full h-full bg-[#143A73]" aria-label={config.heroAlt} />
+          )}
         </div>
         <div className="cs-hero-vignette" />
         <div className="cs-hero-sweep" />
@@ -493,7 +581,11 @@ export default function AnimatedCaseStudyShowcase({
           {/* Brand Header */}
           <header className="cs-brand-row">
             <div className="cs-emblem" aria-hidden="true">
-              {config.emblemIcon === "thatgal" ? (
+              {config.emblemIcon === "airpay" ? (
+                <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <polygon points="8 5 19 12 8 19 8 5" />
+                </svg>
+              ) : config.emblemIcon === "thatgal" ? (
                 <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
                   <path d="M16 8a5 5 0 1 0 1 5" />
                   <path d="M16 4.5V9h-4.5" />
@@ -530,6 +622,42 @@ export default function AnimatedCaseStudyShowcase({
             <span className="cs-quote-hl">{config.quoteHighlight}</span>
             {config.quoteAfter}
           </blockquote>
+
+          {/* Optional Video Film Frame (e.g., airpay money — Safalta ka Sukoon) */}
+          {config.videoCard && (
+            <div className="mt-4 mb-5 rounded-2xl border border-white/15 bg-[#0c2448]/70 p-3.5 sm:p-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#EF8557]">
+                    {config.videoCard.eyebrow}
+                  </span>
+                  <h2 className="text-sm sm:text-base font-semibold text-[#FFFDF7] mt-0.5">
+                    {config.videoCard.title}
+                  </h2>
+                  <p className="text-xs text-[#e8edf5]/80 mt-0.5">
+                    {config.videoCard.subtitle}
+                  </p>
+                </div>
+
+                <a
+                  href={config.videoCard.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${config.videoCard.title} on YouTube`}
+                  className="group relative aspect-video w-full sm:w-44 shrink-0 rounded-xl bg-[#143A73] border border-white/15 flex items-center justify-center overflow-hidden hover:border-[#EF8557] transition-colors"
+                >
+                  <span className="w-11 h-11 rounded-full bg-[#EF8557] text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300">
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current translate-x-0.5" aria-hidden="true">
+                      <polygon points="6 4 20 12 6 20 6 4" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+              <div className="mt-2.5 pt-2 border-t border-white/10 text-[11px] text-[#e8edf5]/75 tracking-wide">
+                {config.videoCard.meta}
+              </div>
+            </div>
+          )}
 
           {/* Animated Stat Cards */}
           <div className={`cs-stats-grid ${config.stats.length % 2 === 1 ? "cs-stats-grid--odd" : ""}`}>

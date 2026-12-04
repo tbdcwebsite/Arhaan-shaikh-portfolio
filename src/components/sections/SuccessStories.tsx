@@ -10,7 +10,8 @@ interface SuccessStory {
   id: string;
   slug: string;
   title: string;
-  imageSrc: string;
+  imageSrc?: string;
+  href?: string;
 }
 
 const SUCCESS_STORIES: SuccessStory[] = [
@@ -22,9 +23,10 @@ const SUCCESS_STORIES: SuccessStory[] = [
   },
   {
     id: "story-2",
-    slug: "atrangi",
-    title: "Atrangi",
-    imageSrc: "/case studies/atrangi.png",
+    slug: "airpay-money",
+    title: "Airpay Money",
+    imageSrc: "/case studies/Airpay money.png",
+    href: "#",
   },
   {
     id: "story-3",
@@ -76,25 +78,33 @@ export default function SuccessStories() {
             4-COLUMN EDITORIAL CARDS
             ============================================================== */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-9 sm:gap-10 lg:gap-6 w-full mt-8 md:mt-10 lg:mt-12">
-          {SUCCESS_STORIES.map((story) => (
-            <Link
-              key={story.id}
-              href={`/case-studies/${story.slug}`}
-              className="group flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#226192] focus-visible:ring-offset-2 rounded-[20px]"
-            >
-              {/* CARD IMAGE FRAME (100% CLEAN IMAGE ONLY) */}
-              <div className="relative w-full h-[380px] xs:h-[400px] lg:h-[420px] rounded-[20px] overflow-hidden 
-                bg-[#161618] border border-white/80 shadow-[0_12px_32px_rgba(18,18,20,0.06)] 
-                hover:shadow-[0_22px_44px_rgba(34,97,146,0.16)] transition-shadow duration-500"
+          {SUCCESS_STORIES.map((story) => {
+            const cardHref = story.href ?? `/case-studies/${story.slug}`;
+            const isPlaceholderLink = cardHref === "#";
+
+            return (
+              <Link
+                key={story.id}
+                href={cardHref}
+                onClick={isPlaceholderLink ? (e) => e.preventDefault() : undefined}
+                className="group flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#226192] focus-visible:ring-offset-2 rounded-[20px]"
               >
-                <Image
-                  src={story.imageSrc}
-                  alt={story.title}
-                  fill
-                  unoptimized={true}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover object-center pointer-events-none select-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                />
+              {/* CARD IMAGE FRAME (100% CLEAN IMAGE OR BLANK PLACEHOLDER) */}
+              <div
+                className={`relative w-full h-[380px] xs:h-[400px] lg:h-[420px] rounded-[20px] overflow-hidden border border-white/80 shadow-[0_12px_32px_rgba(18,18,20,0.06)] hover:shadow-[0_22px_44px_rgba(34,97,146,0.16)] transition-shadow duration-500 ${
+                  story.imageSrc ? "bg-[#161618]" : "bg-[#EAE4DA]"
+                }`}
+              >
+                {story.imageSrc && (
+                  <Image
+                    src={story.imageSrc}
+                    alt={story.title}
+                    fill
+                    unoptimized={true}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover object-center pointer-events-none select-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                  />
+                )}
               </div>
 
               {/* CARD METADATA ROW: BRAND NAME (LEFT) + ARROW BUTTON (RIGHT) */}
@@ -110,7 +120,8 @@ export default function SuccessStories() {
                 </div>
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
 
       </div>

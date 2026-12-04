@@ -26,6 +26,7 @@ export interface ShowcaseVideoCard {
   title: string;
   subtitle: string;
   youtubeUrl: string;
+  thumbnailSrc?: string;
   meta: string;
 }
 
@@ -203,8 +204,8 @@ export const AIRPAY_MONEY_CONFIG: AnimatedCaseStudyConfig = {
   brandNameAccent: "money",
   emblemIcon: "airpay",
   showCaseBadge: false,
-  heroImage: "",
-  heroAlt: "airpay money — Safalta ka Sukoon festive film campaign",
+  heroImage: "/case studies/Airpay money.png",
+  heroAlt: "Airpay Money — Safalta ka Sukoon festive film campaign",
   quoteBefore:
     "“How The Bombay Digital Company turned airpay money's promise of financial wellness into a festive film people felt — and carried it to ",
   quoteHighlight: "7.3M+ views across YouTube & Instagram",
@@ -214,6 +215,7 @@ export const AIRPAY_MONEY_CONFIG: AnimatedCaseStudyConfig = {
     title: "Watch Safalta ka Sukoon",
     subtitle: "The festive-season brand film at the heart of the campaign.",
     youtubeUrl: "https://youtu.be/N0GNWaJRCL4",
+    thumbnailSrc: "/case studies/airpayytthumbnail.jpg",
     meta: "2.7M views • 45-sec hero edit • airpay money · YouTube",
   },
   stats: [
@@ -625,7 +627,7 @@ export default function AnimatedCaseStudyShowcase({
 
           {/* Optional Video Film Frame (e.g., airpay money — Safalta ka Sukoon) */}
           {config.videoCard && (
-            <div className="mt-4 mb-5 rounded-2xl border border-white/15 bg-[#0c2448]/70 p-3.5 sm:p-4">
+            <div className="rounded-2xl border border-white/15 bg-[#0c2448]/70 p-3.5 xl:p-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="min-w-0">
                   <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#EF8557]">
@@ -644,9 +646,17 @@ export default function AnimatedCaseStudyShowcase({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${config.videoCard.title} on YouTube`}
-                  className="group relative aspect-video w-full sm:w-44 shrink-0 rounded-xl bg-[#143A73] border border-white/15 flex items-center justify-center overflow-hidden hover:border-[#EF8557] transition-colors"
+                  className="group relative w-full h-40 sm:w-36 sm:h-20 xl:w-44 xl:h-24 shrink-0 rounded-xl bg-[#143A73] border border-white/15 flex items-center justify-center overflow-hidden hover:border-[#EF8557] transition-colors"
                 >
-                  <span className="w-11 h-11 rounded-full bg-[#EF8557] text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300">
+                  {config.videoCard.thumbnailSrc && (
+                    <img
+                      src={config.videoCard.thumbnailSrc}
+                      alt={`${config.videoCard.title} — YouTube Thumbnail`}
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                    />
+                  )}
+                  <span className="absolute inset-0 bg-black/20 pointer-events-none" aria-hidden="true" />
+                  <span className="relative z-10 w-11 h-11 rounded-full bg-[#EF8557] text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300">
                     <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current translate-x-0.5" aria-hidden="true">
                       <polygon points="6 4 20 12 6 20 6 4" />
                     </svg>

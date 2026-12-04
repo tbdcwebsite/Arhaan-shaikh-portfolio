@@ -72,7 +72,7 @@ function TwitterXIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
 export default function Footer() {
   const [currentTime, setCurrentTime] = useState("");
 
-  const email = "hello@arhaanshaikh.com";
+  const email = "info@tbdc.co.in";
   const phone = "+91 91524 96555";
   const phoneTel = "+919152496555";
 

@@ -140,10 +140,10 @@ export default function ContactPage() {
                   EMAIL
                 </span>
                 <a
-                  href="mailto:hello@arhaanshaikh.com?subject=Project%20Inquiry"
+                  href="mailto:info@tbdc.co.in?subject=Project%20Inquiry"
                   className="font-sans font-semibold text-[19px] sm:text-[21px] leading-[1.25] tracking-[-0.015em] text-[#121214] hover:text-[#EF8557] transition-colors duration-200 break-words inline-block"
                 >
-                  hello@arhaanshaikh.com
+                  info@tbdc.co.in
                 </a>
               </div>
               <p className="font-sans font-normal text-sm leading-[1.6] text-[#121214]/65">

@@ -90,7 +90,7 @@ export default function Hero() {
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative w-full h-auto min-h-0 overflow-hidden bg-[#EAE6DE] pb-8 sm:pb-9 md:pb-12 lg:pb-[60px] select-none"
+      className="relative w-full h-auto min-h-0 overflow-hidden bg-[#EAE6DE] pb-0 md:pb-12 lg:pb-[60px] select-none"
     >
       {/* Semantic H1 for SEO & Accessibility without altering visual layout */}
       <h1 className="sr-only">
@@ -174,57 +174,55 @@ export default function Hero() {
       </div>
 
       {/* 2. MOBILE BANNER CAROUSEL (Visible on Mobile Only: block md:hidden) */}
-      <div className="block md:hidden w-full h-auto min-h-0">
-        <div className="relative w-full aspect-[4/5] overflow-hidden">
-          <div
-            style={{ transform: `translateX(-${activeIndex * 100}%)` }}
-            className="flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-          >
-            {HERO_SLIDES.map((slide, idx) => (
-              <div key={slide.id} className="w-full h-full shrink-0">
-                <Image
-                  src={slide.mobileSrc}
-                  alt={slide.alt}
-                  width={800}
-                  height={1000}
-                  priority={idx === 0}
-                  loading="eager"
-                  fetchPriority={idx === 0 ? "high" : "auto"}
-                  quality={95}
-                  sizes="100vw"
-                  className="w-full h-full object-cover object-top block"
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Mobile Left & Right Arrows */}
-          {slideCount > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={prevSlide}
-                aria-label="Previous slide"
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-[#121214]/80 text-[#FFFDF7] backdrop-blur-md hover:bg-[#EF8557] flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFDF7]"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                type="button"
-                onClick={nextSlide}
-                aria-label="Next slide"
-                className="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-[#121214]/80 text-[#FFFDF7] backdrop-blur-md hover:bg-[#EF8557] flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFDF7]"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </>
-          )}
+      <div className="block md:hidden relative w-full h-[100svh] min-h-[600px] overflow-hidden">
+        <div
+          style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+          className="flex w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+        >
+          {HERO_SLIDES.map((slide, idx) => (
+            <div key={slide.id} className="w-full h-full shrink-0">
+              <Image
+                src={slide.mobileSrc}
+                alt={slide.alt}
+                width={800}
+                height={1000}
+                priority={idx === 0}
+                loading="eager"
+                fetchPriority={idx === 0 ? "high" : "auto"}
+                quality={95}
+                sizes="100vw"
+                className="w-full h-full object-cover object-top block"
+              />
+            </div>
+          ))}
         </div>
 
-        {/* Mobile Bottom Pill Indicators (Tightly Anchored Below Image Frame) */}
+        {/* Mobile Left & Right Arrows */}
+        {slideCount > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={prevSlide}
+              aria-label="Previous slide"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-[#121214]/80 text-[#FFFDF7] backdrop-blur-md hover:bg-[#EF8557] flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFDF7]"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next slide"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-[#121214]/80 text-[#FFFDF7] backdrop-blur-md hover:bg-[#EF8557] flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFDF7]"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </>
+        )}
+
+        {/* Mobile Bottom Pill Indicators (Overlaid Inside Bottom of Hero) */}
         {slideCount > 1 && (
           <div
-            className="mt-3.5 flex justify-center items-center gap-2 z-20"
+            className="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2"
             role="tablist"
             aria-label="Hero slide indicators"
           >

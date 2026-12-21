@@ -197,14 +197,14 @@ export default function Hero() {
           ))}
         </div>
 
-        {/* Mobile Left & Right Arrows (nudged to edges & slightly lower to clear headline text) */}
+        {/* Mobile Left & Right Arrows (hidden on mobile; auto-slide + dots active) */}
         {slideCount > 1 && (
           <>
             <button
               type="button"
               onClick={prevSlide}
               aria-label="Previous slide"
-              className="absolute left-2 top-[58%] -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-[#121214]/80 text-[#FFFDF7] backdrop-blur-md hover:bg-[#EF8557] flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFDF7]"
+              className="hidden md:flex absolute left-2 top-[58%] -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-[#121214]/80 text-[#FFFDF7] backdrop-blur-md hover:bg-[#EF8557] items-center justify-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFDF7]"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -212,7 +212,7 @@ export default function Hero() {
               type="button"
               onClick={nextSlide}
               aria-label="Next slide"
-              className="absolute right-2 top-[58%] -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-[#121214]/80 text-[#FFFDF7] backdrop-blur-md hover:bg-[#EF8557] flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFDF7]"
+              className="hidden md:flex absolute right-2 top-[58%] -translate-y-1/2 z-30 w-8 h-8 rounded-full bg-[#121214]/80 text-[#FFFDF7] backdrop-blur-md hover:bg-[#EF8557] items-center justify-center transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFDF7]"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

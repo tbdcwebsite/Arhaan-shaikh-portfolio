@@ -28,6 +28,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://arhaanshaikh.com"),
   title: "Arhaan Shaikh | Growth Strategist & Marketing Architect",
   description: "Senior Growth Strategist & Digital Architect delivering scalable brand equity and commercial ROI.",
+  icons: {
+    icon: "/images/website fav icon.png",
+    shortcut: "/images/website fav icon.png",
+    apple: "/images/website fav icon.png",
+  },
 };
 
 export default function RootLayout({

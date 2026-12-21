@@ -19,13 +19,13 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "slide-1",
     desktopSrc: "/images/fadeawaydesktop.png",
-    mobileSrc: "/images/fadeawaymobile.png",
+    mobileSrc: "/images/Mobile responsive (2).png",
     alt: "Smart moves, real growth — Arhaan Shaikh, Growth Strategist",
   },
   {
     id: "slide-2",
     desktopSrc: "/images/smart growth desktop.png",
-    mobileSrc: "/images/smart growth mobile.png",
+    mobileSrc: "/images/Mobile responsive (1).png",
     alt: "Smart moves, real growth — Arhaan Shaikh, Growth Strategist",
   },
 ];
